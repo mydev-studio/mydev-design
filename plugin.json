@@ -1,0 +1,20 @@
+{
+  "name": "mydev-design",
+  "displayName": "MyDev Design",
+  "version": "1.0.0",
+  "description": "Stage 2 of MyDev Studio: Pragmatic Monolith Architecture, ADR-Lite, Threat Model Lite, Schema & API Contract Design, Anti-AI-Slop Design System, Wireframe-to-HiFi (FigCraft/Stitch/Excalidraw Hybrid Bridge), Maker-Checker Design Audit & Improvement Loop, and Agent-Optimized Atomic TASKS.md — saving all outputs to docs/02-design/<slug>/.",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "homepage": "https://github.com/mydev-studio/mydev-design",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mydev-studio/mydev-design.git"
+  },
+  "suggestedPrompts": [
+    "Lanjutkan dari docs/01-plan/<slug>/ untuk membuat arsitektur pragmatic monolith, skema DB, kontrak API, design system anti-AI-slop, dan TASKS.md di docs/02-design/<slug>/",
+    "Buat wireframe 5-state lalu upgrade ke High-Fidelity di FigCraft MCP (atau Stitch/Markdown) dan jalankan Maker-Checker design audit hingga skor >= 85/100",
+    "Audit dan perbaiki desain eksisting (screenshot / file .figcraft / komponen UI) terhadap rubrik Anti-AI-Slop & Usability 100 poin"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_comment": "Optional BYOK MCP servers for MyDev Design. Core Stage 2 workflow is 100% Zero-MCP. If figcraft-studio is already installed, reuse its FigCraft MCP & ui-ux-pro-max automatically without duplicating configs. Copy desired blocks into ~/.gemini/config/mcp_config.json or Claude Code MCP config.",
+  "mcpServers": {
+    "mydev-context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "mydev-excalidraw": {
+      "command": "npx",
+      "args": ["-y", "excalidraw-mcp"]
+    },
+    "mydev-postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:password@localhost:5432/dbname"]
+    },
+    "mydev-figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR_FIGMA_API_KEY_HERE"
+      }
+    }
+  }
+}

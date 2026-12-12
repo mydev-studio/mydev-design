@@ -1,0 +1,25 @@
+{
+  "name": "mydev-design",
+  "description": "Stage 2 of MyDev Studio: Pragmatic Architecture, ADR-Lite, Threat Model Lite, Schema & API Contracts, Anti-AI-Slop Design System, Wireframe-to-HiFi (FigCraft/Stitch/Excalidraw Bridge), Maker-Checker Design Audit/Improve Loop, and Atomic TASKS.md.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mydev-studio",
+    "solo-developer",
+    "software-architecture",
+    "database-schema",
+    "api-contract",
+    "anti-ai-slop",
+    "wireframe",
+    "figcraft-mcp",
+    "design-audit",
+    "writing-plans",
+    "tasks-md"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
