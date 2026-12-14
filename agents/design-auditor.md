@@ -8,12 +8,12 @@ description: >-
   for ui-design-builder.
 subagent: true
 mainAgent: false
+inheritMcp: true
 tools:
   - send_message
   - read_file
   - write_file
   - edit_file
-  - call_mcp_tool
 ---
 
 # Design Auditor (Checker — 100-Point Anti-Slop & Usability Critic)
