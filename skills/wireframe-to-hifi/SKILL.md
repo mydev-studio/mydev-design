@@ -1,38 +1,33 @@
 ---
 name: wireframe-to-hifi
 description: >-
-  Executes a disciplined 2-step Low-Fi 5-State Wireframe -> High-Fidelity visual
-  design pipeline. Supports FigCraft MCP (native .figcraft canvas + batch +
-  screenshot), Google Stitch MCP, Excalidraw MCP, or Markdown 5-State blueprints.
-  Also supports upgrading/redesigning existing .figcraft or UI screens.
+  Interactive 2-step Low-Fi 5-State Wireframe -> User Confirmation ->
+  High-Fidelity visual pipeline. Strict De-Conflict Rule: delegates canvas
+  construction to figcraft-studio when installed, or falls back to Stitch MCP,
+  Excalidraw MCP, or Markdown 5-State blueprints. Supports new designs and
+  improving existing designs.
 ---
 
 # Wireframe to High-Fidelity (`wireframe-to-hifi`)
 
-Never jump blindly into High-Fidelity screens or CSS before locking layout hierarchy and all 5 UI states. This skill drives the **Maker** (`ui-design-builder`) across whichever visual backend is available.
+Never jump straight into High-Fidelity before locking layout hierarchy, real domain microcopy, and all 5 UI states with the user.
 
-## Step 1: Select Visual Backend (Auto-Detected via `detect_design_tools.py`)
-1. **Tier 2 — FigCraft MCP *(Preferred for High-Fidelity & Design Systems)*:**
-   - If `figcraft-studio` is installed, invoke its auto-launch attach pipeline (`ensure-figcraft`), inspect existing document (`inspect_document`), and build using atomic `batch` calls + 24px vector SVG icons + `screenshot` + `save_file` to `docs/02-design/<slug>/canvas/design.figcraft`.
-   - Organize the FigCraft document into clean pages/sections:
-     - `Page 1: Wireframes (5-State)` — grayscale structural frames verifying flow, density, and touch targets.
-     - `Page 2: Design System` — color/surface tokens, typography scale, core components (button, input, card, badge, empty/error banner).
-     - `Page 3: High-Fidelity` — final polished screens applying `DESIGN_SYSTEM.md` tokens & realistic domain data.
-   - *Existing design improvement:* Open existing `.figcraft` file via `open_file`, inspect current nodes, preserve working layout anchors, and apply targeted corrective improvements without overlapping existing frames (`80–100px` horizontal gap if creating comparison frames).
-2. **Tier 1A — Google Stitch MCP *(Alternative Rapid Visual Concepting)*:**
-   - Upload `DESIGN_SYSTEM.md` (`upload_design_md` / `create_design_system_from_design_md`), generate initial concept screens (`generate_screen_from_text`), iterate variants, and save screenshots/exports under `docs/02-design/<slug>/canvas/`.
-3. **Tier 1B — Excalidraw MCP *(Alternative Low-Fi Whiteboarding)*:**
-   - Render user flow + low-fi wireframe boxes and export snapshot to `docs/02-design/<slug>/canvas/`.
-4. **Tier 0 — Markdown 5-State Blueprint *(Zero-MCP Fallback)*:**
-   - Document screen flow (Mermaid), structural layout zones (ASCII/Markdown grid), component hierarchy, and the complete **5-State UI Matrix** directly inside `DESIGN_SYSTEM.md`.
+## Step 1: Resolve Visual Backend (`notes/00-tool-scan.md` + User Confirmation)
+- **Tier 2 — `figcraft-studio` / FigCraft MCP *(Delegated Authority when Installed)*:**
+  - Delegate canvas execution to `figcraft-studio` (`figcraft-automator` + `figcraft-web-ui` / `figcraft-mobile-ui` + `figcraft-design-system`): auto-launch `--control 7979`, `inspect_document`, atomic `batch`, 24px vector SVG icons, `screenshot`, and `save_file` to `docs/02-design/<slug>/canvas/design.figcraft`.
+  - Organize into 3 clean pages:
+    1. `Page 1: Wireframes (5-State)` — grayscale structural frames verifying flow, density, and touch targets.
+    2. `Page 2: Design System` — token variables, typography scale, core components.
+    3. `Page 3: High-Fidelity` — polished screens with authentic domain data.
+  - *Existing design improvement:* Open existing `.figcraft` via `open_file`, preserve working anchors, and place revised comparison frames with `80–100px` horizontal gap.
+- **Tier 1A — Google Stitch MCP *(Standalone Alternative)*:** Upload `DESIGN_SYSTEM.md`, generate screen concepts/variants, and save exports to `docs/02-design/<slug>/canvas/`.
+- **Tier 1B — Excalidraw MCP *(Standalone Low-Fi Alternative)*:** Draw user flow + low-fi wireframes and export snapshot to `docs/02-design/<slug>/canvas/`.
+- **Tier 0 — Markdown 5-State Blueprint *(Zero-MCP Standalone Fallback)*:** Document Mermaid flow, layout grid structure, Text-First microcopy, and full **5-State UI Matrix** inside `DESIGN_SYSTEM.md`.
 
-## Step 2: Mandatory 5-State UI Matrix (Never Happy-Path Only)
-Every core screen in the Golden Path MUST explicitly design/specify all **5 states**:
-1. **Ideal State:** Realistic domain data, proper `tabular-nums`, balanced hierarchy.
-2. **Empty / Zero-Data State:** Clear explanation + 1 verb+object primary CTA.
-3. **Skeleton Loading State:** Geometry-matched shimmer/skeleton (no layout jump).
-4. **Error / Offline State:** Actionable inline/banner error + retry path preserving user input.
-5. **Stress / Overflow State:** Long strings (`truncate` / `line-clamp`), large numbers, small viewport (`375px` mobile / `1440px` desktop).
+## Step 2: Mandatory Low-Fi 5-State Checkpoint (Ask User Before Hi-Fi!)
+1. Build **Low-Fi Wireframes** covering all **5 states** (*Ideal, Empty/Zero-Data with CTA, Geometry-Matched Skeleton Loading, Actionable Error/Offline, Stress/Overflow*).
+2. **STOP & CONFIRM VIA `ask_question`:** Show the Low-Fi wireframe screenshots / screen flow to the user and ask: *"Does the screen flow, layout density, and 5-state coverage match your expectation before upgrading to High-Fidelity?"*
+3. Apply any requested layout changes FIRST, then build **High-Fidelity** screens.
 
 ## Step 3: Mandatory Checker Handoff
-After finishing Low-Fi → Hi-Fi (or redesign fixes), **do NOT self-approve**. Hand off `DESIGN_SYSTEM.md` + rendered `screenshot`s / canvas paths to **`design-auditor`** (`design-audit-improve`).
+After building High-Fidelity (or redesign fixes), **never self-approve**. Hand off `DESIGN_SYSTEM.md` + rendered `screenshot`s / canvas paths to **`design-auditor`** (`design-audit-improve`).

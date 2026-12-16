@@ -1,7 +1,7 @@
 {
   "name": "mydev-design",
-  "description": "Stage 2 of MyDev Studio: Pragmatic Architecture, ADR-Lite, Threat Model Lite, Schema & API Contracts, Anti-AI-Slop Design System, Wireframe-to-HiFi (FigCraft/Stitch/Excalidraw Bridge), Maker-Checker Design Audit/Improve Loop, and Atomic TASKS.md.",
-  "version": "1.0.0",
+  "description": "Stage 2 of MyDev Studio (v2.0): Phase-Gated Interactive Architecture (STRIDE + ADR), Production SQL/API Contracts, De-Conflicted Anti-AI-Slop UI & Wireframe-to-HiFi (auto-delegates to figcraft-studio when installed), Maker-Checker Design Audit, and Atomic TASKS.md.",
+  "version": "2.0.0",
   "author": {
     "name": "MyDev Studio",
     "url": "https://github.com/mydev-studio"
@@ -11,6 +11,8 @@
     "mydev-studio",
     "solo-developer",
     "software-architecture",
+    "stride-threat-modeling",
+    "postgres-best-practices",
     "database-schema",
     "api-contract",
     "anti-ai-slop",

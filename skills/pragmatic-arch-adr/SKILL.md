@@ -1,34 +1,40 @@
 ---
 name: pragmatic-arch-adr
 description: >-
-  Designs solo-friendly Pragmatic Monolith architecture, domain-oriented folder
-  layout, Mermaid system diagrams, concise ADR-Lite decision logs (ADR-01..),
-  and Threat Model Lite security controls at docs/02-design/<slug>/ARCH.md.
+  Interactive Phase 1 architecture skill: interviews the solo developer before
+  locking tech stack, managed services, Pragmatic Monolith / C4-Lite Mermaid
+  diagrams with Trust Boundaries, concise ADR-Lite decision logs (ADR-01..),
+  and STRIDE Threat Model controls (TM-01..) at docs/02-design/<slug>/ARCH.md.
 ---
 
-# Pragmatic Architecture, ADR-Lite & Threat Model (`ARCH.md`)
+# Pragmatic Architecture, ADR-Lite & STRIDE Threat Model (`ARCH.md`)
 
-Design the simplest architecture that safely satisfies `PRD.md`, `SPEC.md`, and `RISKS.md` inside a solo developer's timebox. Overengineering is treated as a defect.
+Design the simplest, most maintainable architecture that safely satisfies `PRD.md`, `SPEC.md`, and `RISKS.md` inside a solo developer's timebox — **always co-designed with the user, never silently assumed**.
 
-## Required Inputs
-- `docs/01-plan/<slug>/PRD.md`, `SPEC.md`, `RISKS.md`, `HANDOFF.md`
-- `notes/00-tool-scan.md`
-- Template: `templates/ARCH.template.md`
+## De-Conflict Check (`notes/00-tool-scan.md`)
+- If an external security/threat-modeling plugin (e.g., `threat-modeling-toolkit`) is installed, reuse its STRIDE evaluation checklist rather than emitting duplicate templates. Otherwise apply the built-in Solo STRIDE matrix below.
 
-## Core Design Principles
-1. **Pragmatic / Modular Monolith Default:**
-   - One deployable codebase organized by **feature/domain** (`src/modules/<domain>/`), NOT sprawling global technical folders or distributed microservices.
-   - Prefer a **boring, unified stack** (e.g., TypeScript fullstack, Python/FastAPI, Go, Rails, Laravel) and managed services for auth/billing/hosting.
-2. **Brownfield Respect:** On brownfield repos, conform strictly to existing conventions and folder layout unless an explicit `ADR-xx` justifies an incremental seam.
-3. **ADR-Lite (`ADR-01..`):**
-   - Record 1–4 high-impact decisions (stack choice, monolith vs service, DB engine, auth/billing provider) in **10–15 lines each**: *Context, Decision, Rejected Alternative, Consequence / Revisit Trigger*.
-4. **Threat Model Lite (`TM-01..`):**
-   - Before coding, define concrete V1 security controls covering:
-     - `TM-01`: Authentication & session lifecycle
-     - `TM-02`: Authorization & IDOR prevention (ownership checks / RLS)
-     - `TM-03`: Input validation & injection defense (Zod/Pydantic/parameterized queries)
-     - `TM-04`: Secrets management & webhook signature/idempotency verification
-5. **Respect Out-of-Scope:** Never introduce caching clusters, message brokers, multi-tenant RBAC, or plugin architectures not required by V1 `PRD.md`.
+## Mandatory Pre-Write Interview (Via `ask_question`)
+Before drafting `ARCH.md`, present 2–3 concrete options with trade-offs and confirm (even if hinted in Stage 1):
+1. **Runtime, Framework & Hosting Target:** Confirm exact stack aligned to the solo developer's fluency and monthly budget cap.
+2. **Database & Managed Services:** Confirm DB engine (Postgres/SQLite/Stateless), Auth provider, Billing/Email/Storage providers.
+3. **Codebase Structure:** Confirm **Modular Monolith by Domain** (`src/modules/<domain>/`) or exact **Brownfield** existing conventions.
+4. **Trust Boundaries & Sensitive Assets:** Confirm which actors cross trust boundaries (public browser, authenticated user, third-party webhooks, admin/cron) and what sensitive data exists (PII, tokens, billing state).
+
+## Authoring Rules (`templates/ARCH.template.md`)
+1. **C4 Context/Container Lite + Trust Boundaries (Mermaid):** Draw clear trust boundaries separating untrusted public clients, the monolith app, primary database, and external services.
+2. **Domain-Oriented Folder Layout:** Concrete directory layout that Phase 4 `TASKS.md` will anchor file paths against.
+3. **ADR-Lite (`ADR-01..`):** Record 1–4 locked user-confirmed decisions (10–15 lines each: *Context, Decision, Rejected Alternative, Consequence / Revisit Trigger*).
+4. **STRIDE Threat Model Lite (`TM-01..TM-06`):** Cover all 6 STRIDE categories pragmatically for V1:
+   - `TM-01` **Spoofing** (Authentication, session cookies/JWT, MFA/magic link)
+   - `TM-02` **Tampering** (Strict Zod/Pydantic validation, parameterized queries, HMAC webhook verification)
+   - `TM-03` **Repudiation** (Audit timestamps, critical action logging without leaking secrets)
+   - `TM-04` **Information Disclosure** (Least-privilege error messages, HTTPS/TLS, env-only secrets, PII minimization)
+   - `TM-05` **Denial of Service** (Request body limits, basic rate limiting on auth/expensive endpoints, query pagination caps)
+   - `TM-06` **Elevation of Privilege** (Authorization ownership checks / DB RLS on every private read/write — IDOR defense)
+
+## Phase Lock Confirmation
+Present a concise summary of stack, ADRs, and STRIDE controls to the user via `ask_question` and obtain `Approve` before writing/advancing to Phase 2.
 
 ## Output
 Save to `<workspace-root>/docs/02-design/<slug>/ARCH.md`.

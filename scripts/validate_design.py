@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Automated Quality Gate validator for MyDev Design (Stage 2).
+"""Automated Quality Gate validator for MyDev Design (Stage 2 v2.0).
 
 Python 3.9+ stdlib only. Zero external dependencies.
 Validates Stage 2 deliverables (ARCH.md, DATA_MODEL.md, CONTRACTS.md,
-DESIGN_SYSTEM.md, TASKS.md, HANDOFF.md), deterministic Anti-AI-Slop checks,
-atomic task constraints (Files, Verification, <= 5 files/task), and cross-stage
+DESIGN_SYSTEM.md, TASKS.md, HANDOFF.md), expanded deterministic Anti-AI-Slop
+checks (clichés, h-screen, raw UI emojis), granularity-aware atomic task
+ceilings (<= 2 for Micro-Atomic, <= 5 for Standard), and cross-stage
 S-xx -> T-xx traceability against Stage 1 SLICES.md.
 """
 
@@ -43,6 +44,8 @@ AI_SLOP_PATTERNS = [
     (re.compile(r"\bunleash\s+the\s+power\b", re.IGNORECASE), "AI-slop cliché ('unleash the power')"),
     (re.compile(r"\belevate\s+your\s+workflow\b", re.IGNORECASE), "AI-slop cliché ('elevate your workflow')"),
     (re.compile(r"\bjohn\s+doe\b", re.IGNORECASE), "Placeholder persona ('John Doe')"),
+    (re.compile(r"(?<!ban\s)(?<!no\s)(?<!avoid\s)(?<!not\s)\bh-screen\b", re.IGNORECASE), "Banned viewport class ('h-screen'; use min-h-[100dvh])"),
+    (re.compile(r"[🚀🔥⚙️🏠✨💡🎉]"), "Raw UI emoji detected (use 24px SVG vector icons only)"),
 ]
 
 FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
@@ -126,13 +129,15 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
         threats = set(THREAT_ID_RE.findall(arch))
         threat_count = len(threats)
         if not threats:
-            errors.append("ARCH.md: missing Threat Model Lite controls (expected TM-01, ...)")
+            errors.append("ARCH.md: missing Threat Model / STRIDE controls (expected TM-01, ...)")
+        elif threat_count < 4:
+            warnings.append(f"ARCH.md: only {threat_count} threat control(s) defined; recommended >= 4-6 covering STRIDE")
 
     # 4. DATA_MODEL.md checks
     if "DATA_MODEL.md" in contents:
         dm = contents["DATA_MODEL.md"]
         dm_lower = dm.lower()
-        is_stateless = "n/a (stateless)" in dm_lower or "stateless" in dm_lower and "n/a" in dm_lower
+        is_stateless = "n/a (stateless)" in dm_lower or ("stateless" in dm_lower and "n/a" in dm_lower)
         if not is_stateless:
             if "erdiagram" not in dm_lower and "```mermaid" not in dm_lower:
                 errors.append("DATA_MODEL.md: missing ERD Mermaid diagram (or mark explicitly N/A (Stateless))")
@@ -150,12 +155,12 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
         if "error" not in contracts.lower():
             errors.append("CONTRACTS.md: missing standard error envelope / error cases")
 
-    # 6. DESIGN_SYSTEM.md checks (UI vs Headless + Anti-AI-Slop scan)
+    # 6. DESIGN_SYSTEM.md checks (UI vs Headless + Deterministic Anti-AI-Slop scan)
     ui_mode = "ui"
     if "DESIGN_SYSTEM.md" in contents:
         ds = contents["DESIGN_SYSTEM.md"]
         ds_lower = ds.lower()
-        is_headless = bool(re.search(r"ui\s*mode\s*:.*?n/a\s*\(?(?:headless|cli|api)", ds_lower))
+        is_headless = bool(re.search(r"ui\s*mode\*?\*?\s*:\*?\*?.*?n/a\s*\(?(?:headless|cli|api)", ds_lower))
         if is_headless:
             ui_mode = "headless"
         else:
@@ -168,13 +173,12 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
             if "design auditor score" not in ds_lower and "maker" not in ds_lower:
                 warnings.append("DESIGN_SYSTEM.md: missing Design Auditor score / Maker-Checker audit summary")
 
-            # Deterministic Anti-AI-Slop scan outside Ban Checklist section
             scannable = _strip_ban_checklist_section(strip_code_blocks(ds))
             for pattern, label in AI_SLOP_PATTERNS:
                 if pattern.search(scannable):
                     errors.append(f"DESIGN_SYSTEM.md: detected {label}")
 
-    # 7. TASKS.md checks (Atomic sizing, Path Anchoring, Verification, S-xx traceability)
+    # 7. TASKS.md checks (Granularity-aware atomic ceiling, Path Anchoring, Verification, S-xx traceability)
     task_blocks: list[tuple[str, str]] = []
     if "TASKS.md" in contents:
         tasks = contents["TASKS.md"]
@@ -182,6 +186,9 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
 
         if "dependency graph" not in tasks_lower:
             errors.append("TASKS.md: missing Dependency Graph section")
+
+        is_micro_atomic = bool(re.search(r"granularity\s*mode\*?\*?\s*:\*?\*?.*?micro-atomic", tasks_lower))
+        file_ceiling = 2 if is_micro_atomic else 5
 
         task_blocks = _parse_task_blocks(tasks)
         if not task_blocks:
@@ -195,9 +202,9 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
                 file_entries = FILE_ENTRY_RE.findall(body)
                 if not file_entries:
                     errors.append(f"TASKS.md ({task_id}): 'Files:' must list explicit Create:/Modify: paths")
-                elif len(file_entries) > 5:
+                elif len(file_entries) > file_ceiling:
                     errors.append(
-                        f"TASKS.md ({task_id}): touches {len(file_entries)} files (exceeds atomic ceiling of 5 files; split task)"
+                        f"TASKS.md ({task_id}): touches {len(file_entries)} files (exceeds ceiling of {file_ceiling} files; split task)"
                     )
             if "verification:" not in body_lower:
                 errors.append(f"TASKS.md ({task_id}): missing executable 'Verification:' criterion")

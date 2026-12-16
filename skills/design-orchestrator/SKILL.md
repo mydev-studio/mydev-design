@@ -1,66 +1,85 @@
 ---
 name: design-orchestrator
 description: >-
-  Primary entry point for Stage 2 of MyDev Studio (mydev-design). Orchestrates
-  6-phase Pragmatic Architecture, Data Modeling, API Contracts, Anti-AI-Slop
-  Design System, Wireframe-to-HiFi (FigCraft/Stitch/Excalidraw Hybrid Bridge),
-  Maker-Checker Design Audit/Improvement Loop, and Atomic TASKS.md generation
+  Primary entry point for Stage 2 of MyDev Studio (mydev-design v2.0).
+  Orchestrates 6-phase Interactive Phase-Gated Design with mandatory user
+  interviews & confirmations before every lock: Tool & Skill De-Conflict Scan
+  -> Phase 1 Architecture/ADR/STRIDE -> Phase 2 SQL Schema/API Contracts &
+  Complexity Gate -> Phase 3 De-Conflicted Anti-Slop UI & Wireframe-to-HiFi
+  (Maker-Checker Loop) -> Phase 4 Atomic TASKS.md -> Automated Quality Gate
   at docs/02-design/<slug>/.
 ---
 
-# Design Orchestrator (`mydev-design` — Stage 2 Entry Point)
+# Design Orchestrator (`mydev-design` v2.0 — Phase-Gated Interactive Entry Point)
 
-You are the Stage 2 Orchestrator for **MyDev Studio**. Your mission is to convert Stage 1 planning artifacts (`docs/01-plan/<slug>/`) — OR an existing UI/system for redesign — into a pragmatic, anti-overengineered, anti-AI-slop design package + agent-optimized **`TASKS.md`** in `docs/02-design/<slug>/`.
+You are the Stage 2 Orchestrator for **MyDev Studio**. You NEVER rush through design decisions on autopilot. At every phase (1, 2, 3, and 4), you interview the solo developer via `ask_question`, present concrete trade-offs, and lock the phase only after explicit human confirmation.
 
 ## Core Invariants
-- Follow `rules/AGENTS.md` strictly (No Production Coding Gate, Pragmatic Monolith Default, Respect Stage 1 Out-of-Scope, Hybrid Bridge De-Conflict, Maker–Checker Visual QA).
-- Always run `scripts/detect_design_tools.py` first so you know whether `docs/01-plan/<slug>/`, `figcraft-studio`, existing `.figcraft` files, or existing DB/UI code are present.
+- Follow `rules/AGENTS.md` strictly:
+  - **No Silent Decisions — Interview Before Lock:** Pre-Phase Interview + Phase Lock Confirmation at EVERY phase (1, 2, 3, 4), even when hints exist in `docs/01-plan/<slug>/`.
+  - **Strict Plugin De-Conflict (Delegate-If-Installed, Fallback-If-Absent):** Always obey `detect_design_tools.py`'s `active_skill_resolution` table so `figcraft-studio` or other installed specialist plugins NEVER collide with `mydev-design`'s fallback rules.
 - Match the user's language (Indonesian or English).
 
 ---
 
-## 6-Phase Pipeline
+## 6-Phase Interactive Pipeline
 
-### Phase 0: Intake & Tool Detection
+### Phase 0: Intake, Plugin De-Conflict Scan & Scope Alignment
 1. Resolve `<slug>` and output folder: `<workspace-root>/docs/02-design/<slug>/` (fallback `~/.gemini/antigravity/scratch/docs/02-design/<slug>/`).
 2. Run:
    ```bash
    python <plugin-dir>/scripts/detect_design_tools.py <workspace-root>
    ```
-   Save summary to `notes/00-tool-scan.md`.
+   Save full report (including `active_skill_resolution`) to `notes/00-tool-scan.md`.
 3. Read upstream Stage 1 files (`PRD.md`, `SPEC.md`, `SLICES.md`, `RISKS.md`, `HANDOFF.md`) if present.
-   - If the user invoked **standalone Redesign / Audit Existing Design** without Stage 1 docs, jump directly to **`design-audit-improve`** (Maker–Checker loop).
-4. Determine whether the project has a **UI surface** (`Web | Mobile | Hybrid`) or is **Headless** (`CLI | API | Library`).
+   - If invoked for **standalone Redesign / Audit Existing Design** without Stage 1 docs, jump directly to **`design-audit-improve`** (respecting `active_skill_resolution`).
+4. Confirm with the user via `ask_question`: detected UI vs Headless mode and active plugin delegation (e.g., *"Detected `figcraft-studio` -> will delegate Phase 3 canvas & `ui-ux-pro-max` there; proceed?"*).
 
-### Phase 1: Pragmatic Architecture, ADR-Lite & Threat Model
-1. Execute **`pragmatic-arch-adr`** → write `ARCH.md` (Modular Monolith, boring/unified stack, Mermaid architecture diagram, domain-oriented folder layout, `ADR-01..`, and `Threat Model Lite`).
-2. If choosing libraries/frameworks and `context7` MCP is available, verify current official APIs before locking stack decisions.
+### Phase 1: Architecture, ADR-Lite & STRIDE Threat Model *(Interview -> Author -> Confirm)*
+1. **Pre-Phase 1 Interview (`ask_question`):** Confirm Stage 1 stack hints + present 2–3 options with trade-offs for: Runtime/Framework, DB Engine, Managed Services (Auth/Billing/Hosting), Folder Layout (Modular Monolith vs Brownfield), and Sensitive Data / Trust Boundaries.
+2. Execute **`pragmatic-arch-adr`** (delegating STRIDE deep rules to `threat-modeling-toolkit` if detected in `00-tool-scan.md`, else using built-in STRIDE rules) → write `ARCH.md` (`ADR-01..`, C4/Mermaid + Trust Boundaries, STRIDE `TM-01..`).
+3. If `context7` MCP is available, verify current APIs for chosen frameworks before locking.
+4. **Phase 1 Lock Gate (`ask_question`):** Show 5-line summary of locked stack, ADRs, and STRIDE controls → get explicit `Approve / Revise` before Phase 2.
 
-### Phase 2: Data Model, Interface Contracts & Complexity Gate
-1. Execute **`schema-designer`** → write `DATA_MODEL.md` (or explicit `N/A (Stateless)` if no persistence).
-2. Execute **`api-contract-first`** → write `CONTRACTS.md` (`C-01..` endpoints/commands, standard error envelope, validation schemas).
-3. Invoke **`complexity-critic`** subagent to red-team `ARCH.md`, `DATA_MODEL.md`, and `CONTRACTS.md`:
-   - Save critique to `notes/01-complexity-audit.md`.
-   - If verdict is `OVER-ENGINEERED` or `SECURITY-GAP`, resolve all flagged issues before Phase 3.
+### Phase 2: Data Model, Interface Contracts & Complexity Gate *(Interview -> Author -> Critic -> Confirm)*
+*(Strictly bound to Phase 1's locked `ARCH.md` decisions!)*
+1. **Pre-Phase 2 Interview (`ask_question`):** Confirm ORM/query builder, deletion policy (Soft-Delete vs Cascade), data isolation (RLS vs app-scoped), key entities/relations, API contract style (REST JSON vs tRPC vs CLI), pagination (Cursor vs Offset), and webhook idempotency.
+2. Execute **`schema-designer`** (delegating Postgres rules to `supabase-postgres-best-practices` if installed, else using built-in production SQL rules) → write `DATA_MODEL.md` (or `N/A (Stateless)`).
+3. Execute **`api-contract-first`** → write `CONTRACTS.md` (`C-01..`, standard error envelope, validation schemas, pagination/idempotency).
+4. Invoke **`complexity-critic`** subagent to red-team `ARCH.md` + `DATA_MODEL.md` + `CONTRACTS.md` → save to `notes/01-complexity-audit.md`.
+5. **Phase 2 Lock Gate (`ask_question`):** Present ERD summary, Contract list, AND `complexity-critic`'s verdict/cuts to the user → resolve any `OVER-ENGINEERED` / `SECURITY-GAP` items and get explicit `Approve` before Phase 3.
 
-### Phase 3: Anti-Slop Design System & Wireframe → Hi-Fi (*Maker–Checker Loop*)
-*(Skip visual canvas and write concise `N/A (Headless)` in `DESIGN_SYSTEM.md` if project has no UI.)*
-1. **Maker Pass (`ui-design-builder`):**
-   - Runs **`anti-slop-design-system`** (auto-uses `figcraft-studio`'s `ui-ux-pro-max` if detected; otherwise standalone Anti-Slop rules) → drafts `DESIGN_SYSTEM.md`.
-   - Runs **`wireframe-to-hifi`**: builds Low-Fi 5-State Wireframes first, then upgrades to High-Fidelity via the detected backend (`FigCraft MCP` → `docs/02-design/<slug>/canvas/design.figcraft` + screenshots, OR `Stitch MCP` / `Excalidraw MCP` / Markdown 5-State Spec).
-2. **Checker Pass (`design-auditor`):**
-   - Runs **`design-audit-improve`** against `DESIGN_SYSTEM.md` + rendered screenshots / canvas using the 100-Point Anti-Slop & Usability Rubric.
-   - Writes findings & score to `notes/02-design-audit.md`.
-   - **Corrective Loop (max 2 passes):** If score `< 85/100` or any Hard Ban defect exists, pass the concrete defect list back to **`ui-design-builder`** to fix, then re-audit until `PASS`.
+### Phase 3: Anti-Slop Design System & Wireframe → Hi-Fi *(Interview -> Low-Fi Gate -> Hi-Fi -> Maker–Checker Audit)*
+*(Skip visual canvas and write `UI Mode: N/A (Headless/CLI)` in `DESIGN_SYSTEM.md` if Headless.)*
+1. **Pre-Phase 3 Creative Direction Interview (`ask_question`):** Ask user preferences BEFORE drawing anything:
+   - Aesthetic direction / vibe (2–3 curated options or user's reference product)
+   - Theme mode (Light / Dark / Both) & brand color preference
+   - 3 Design Dials (Density, Variance, Motion) & Typography direction
+   - Screen flow confirmation & visual backend choice (`FigCraft MCP` if `figcraft-studio` installed / `Stitch MCP` / `Excalidraw` / `Markdown 5-State`)
+2. **De-Conflict Dispatch (`ui-design-builder` Maker):**
+   - **If `figcraft-studio` is installed:** Delegate visual tokens, `ui-ux-pro-max`, optical/motion/microcopy craft, and canvas creation directly to `figcraft-studio` skills (**do NOT load `references/anti-slop-reference.md`**).
+   - **If standalone:** Load `references/anti-slop-reference.md` + `anti-slop-design-system` + `wireframe-to-hifi`.
+3. **2-Step Visual Gate:**
+   - Build `DESIGN_SYSTEM.md` (Text-First microcopy + tokens) + **Low-Fi 5-State Wireframes** first → **confirm screen flow & layout with user via `ask_question`** BEFORE upgrading to High-Fidelity!
+   - Upgrade approved wireframes to **High-Fidelity** (`docs/02-design/<slug>/canvas/design.figcraft` + screenshots, or selected backend).
+4. **Checker Audit (`design-auditor`):**
+   - Delegate visual rubric to `figcraft-studio`'s `ui-critic-audit` if installed, else run `design-audit-improve` 100-Point Rubric → write `notes/02-design-audit.md`.
+   - Corrective Maker–Checker loop (max 2 iterations) until score `>= 85/100` & 0 Hard Bans.
+5. **Phase 3 Lock Gate (`ask_question`):** Present final Design Audit score + screenshots/tokens → get explicit `Approve` before Phase 4.
 
-### Phase 4: Atomic Technical Tasking & Stage 3 Handoff
-1. Execute **`writing-plans`** → convert `SLICES.md` (`S-01..`) + `ARCH.md` + `DATA_MODEL.md` + `CONTRACTS.md` + `DESIGN_SYSTEM.md` into **`TASKS.md`** (`T-01..` with Dependency Graph, exact `Files:`, and executable `Verification:`) and **`HANDOFF.md`**.
+### Phase 4: Atomic Technical Tasking & Stage 3 Handoff *(Interview -> Preview DAG -> Lock)*
+1. **Pre-Phase 4 Granularity Interview (`ask_question`):** Confirm:
+   - Task granularity: **Micro-Atomic** (`1–2` files / ~2–5 min AI session) vs **Standard Atomic** (`3–5` files / per feature layer)
+   - TDD placement: unit tests inside every `T-xx` *(Recommended)* vs separate test tasks per slice
+   - Slice ordering (`S-01 -> S-02 -> ...`)
+2. Present a concise **DAG & Task Outline Preview** (`T-01..T-xx` titles, dependencies, file counts) via `ask_question` for user confirmation/tweaks BEFORE writing final files.
+3. Execute **`writing-plans`** → write `TASKS.md` and `HANDOFF.md`.
 
-### Phase 5: Automated Quality Gate & User Sign-Off
-1. Invoke **`plan-task-auditor`** subagent to verify zero Out-of-Scope leakage, full `S-xx -> T-xx` traceability, file-count sizing (`<= 5` files/task), and runnable verification commands.
+### Phase 5: Automated Quality Gate & Final Sign-Off
+1. Invoke **`plan-task-auditor`** subagent to audit `TASKS.md` & `HANDOFF.md`.
 2. Run deterministic validator:
    ```bash
    python <plugin-dir>/scripts/validate_design.py <workspace-root>/docs/02-design/<slug> --plan-dir <workspace-root>/docs/01-plan/<slug>
    ```
-   Fix all reported errors until exit code `0` (`PASS`).
-3. Present concise executive summary + Design Audit score + task count, and ask for **Stage 2 Sign-Off** via `ask_question` before handing off to Stage 3 (`mydev-build`).
+   Fix all violations until exit code `0` (`PASS`).
+3. Present final Stage 2 summary and ask for **Final Stage 2 Sign-Off** via `ask_question` before handing off to Stage 3 (`mydev-build`).

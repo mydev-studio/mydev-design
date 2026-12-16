@@ -23,9 +23,13 @@ flowchart LR
 ### `ADR-01` — Modular Monolith on Next.js + Postgres
 - Decision: Single deployable monolith.
 
-## Threat Model Lite
-- `TM-01`: Supabase Auth session middleware.
-- `TM-02`: Ownership check on every invoice query.
+## STRIDE Threat Model Lite
+- `TM-01`: Spoofing — Supabase Auth session middleware.
+- `TM-02`: Tampering — Zod validation & HMAC webhooks.
+- `TM-03`: Repudiation — Audit timestamps.
+- `TM-04`: Info Disclosure — Safe error envelopes, env-only secrets.
+- `TM-05`: DoS — Pagination limit <= 100 & rate limits.
+- `TM-06`: Elevation of Privilege — Ownership check + RLS.
 """,
         encoding="utf-8",
     )
@@ -79,6 +83,9 @@ Returns `{ "error": { "code": "...", "message": "..." } }`.
 - `MOTION_INTENSITY`: 4
 - `VISUAL_DENSITY`: 6
 
+## 2. Geometry
+- Viewport: `min-h-[100dvh]`
+
 ## 3. Anti-AI-Slop Ban Checklist
 - [x] Zero cliché marketing verbs or dummy placeholders.
 
@@ -127,7 +134,7 @@ Read `ARCH.md`, `DATA_MODEL.md`, `CONTRACTS.md`, `DESIGN_SYSTEM.md`, and `TASKS.
 
 
 class TestDetectDesignTools(unittest.TestCase):
-    def test_detects_standalone_and_stage1_plans(self) -> None:
+    def test_detects_standalone_fallback_when_no_external_plugins(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
             ws = Path(tmp_ws)
             plan = ws / "docs" / "01-plan" / "demo-app"
@@ -138,11 +145,12 @@ class TestDetectDesignTools(unittest.TestCase):
             res = detect_design_environment(ws, home_dir=Path(tmp_home))
             self.assertEqual(res["recommended_ui_mode"], "standalone-anti-slop")
             self.assertFalse(res["figcraft_studio"]["installed"])
+            self.assertEqual(res["active_skill_resolution"]["ui_design_system"]["mode"], "STANDALONE")
+            self.assertTrue(res["active_skill_resolution"]["ui_design_system"]["load_mydev_fallback"])
             self.assertEqual(res["upstream_stage1_plans"], ["docs/01-plan/demo-app"])
-            self.assertEqual(len(res["detected_ui_tools"]), 1)
-            self.assertIn("standalone-anti-slop", format_markdown(res))
+            self.assertIn("Active Skill Resolution", format_markdown(res))
 
-    def test_detects_figcraft_studio_hybrid_and_existing_canvas(self) -> None:
+    def test_detects_figcraft_studio_delegation_disables_fallback(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
             ws = Path(tmp_ws)
             home = Path(tmp_home)
@@ -156,8 +164,24 @@ class TestDetectDesignTools(unittest.TestCase):
             res = detect_design_environment(ws, home_dir=home)
             self.assertEqual(res["recommended_ui_mode"], "figcraft-studio-hybrid")
             self.assertTrue(res["figcraft_studio"]["installed"])
-            self.assertIsNotNone(res["figcraft_studio"]["ui_ux_pro_max_script"])
+            self.assertEqual(res["active_skill_resolution"]["ui_design_system"]["mode"], "DELEGATE")
+            self.assertFalse(res["active_skill_resolution"]["ui_design_system"]["load_mydev_fallback"])
+            self.assertFalse(res["active_skill_resolution"]["ui_audit"]["load_mydev_fallback"])
             self.assertEqual(res["existing_figcraft_canvases"], ["design/app.figcraft"])
+
+    def test_detects_external_claude_skills_postgres_and_impeccable(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
+            ws, home = Path(tmp_ws), Path(tmp_home)
+            for sname in ("impeccable", "supabase-postgres-best-practices", "threat-modeling-toolkit"):
+                sdir = home / ".claude" / "skills" / sname
+                sdir.mkdir(parents=True)
+                (sdir / "SKILL.md").write_text(f"# {sname}\n", encoding="utf-8")
+
+            res = detect_design_environment(ws, home_dir=home)
+            self.assertEqual(res["active_skill_resolution"]["ui_design_system"]["mode"], "DELEGATE")
+            self.assertFalse(res["active_skill_resolution"]["ui_design_system"]["load_mydev_fallback"])
+            self.assertEqual(res["active_skill_resolution"]["db_best_practices"]["mode"], "DELEGATE")
+            self.assertEqual(res["active_skill_resolution"]["threat_modeling"]["mode"], "DELEGATE")
 
 
 class TestValidateDesign(unittest.TestCase):
@@ -171,6 +195,7 @@ class TestValidateDesign(unittest.TestCase):
             res = validate_design_dir(design_dir, plan_dir=plan_dir)
             self.assertEqual(res["status"], "PASS", res["errors"])
             self.assertEqual(res["metrics"]["tasks_count"], 2)
+            self.assertEqual(res["metrics"]["threats_count"], 6)
 
     def test_valid_headless_stateless_design_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_design:
@@ -216,19 +241,45 @@ T-01
             self.assertTrue(any("ceiling of 5 files" in e for e in res["errors"]))
             self.assertTrue(any("Verification:" in e for e in res["errors"]))
 
-    def test_ai_slop_copy_in_design_system_fails(self) -> None:
+    def test_micro_atomic_granularity_enforces_two_file_ceiling(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_design:
+            design_dir = Path(tmp_design)
+            _write_valid_design(design_dir)
+            (design_dir / "TASKS.md").write_text(
+                """# TASKS
+- **Granularity Mode:** `Micro-Atomic (1-2 files)`
+
+## Dependency Graph
+T-01
+
+### [ ] `T-01`: Three-file task
+- **Files:**
+  - Create: `a.ts`
+  - Create: `b.ts`
+  - Create: `c.ts`
+- **Verification:** `npm test`
+""",
+                encoding="utf-8",
+            )
+            res = validate_design_dir(design_dir)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("ceiling of 2 files" in e for e in res["errors"]))
+
+    def test_ai_slop_detector_catches_cliches_h_screen_and_raw_emojis(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_design:
             design_dir = Path(tmp_design)
             _write_valid_design(design_dir)
             ds = (design_dir / "DESIGN_SYSTEM.md").read_text(encoding="utf-8")
             (design_dir / "DESIGN_SYSTEM.md").write_text(
-                ds + "\nHero Headline: Supercharge your workflow with John Doe!\n",
+                ds + "\nHero: 🚀 Supercharge your workflow with John Doe using h-screen!\n",
                 encoding="utf-8",
             )
             res = validate_design_dir(design_dir)
             self.assertEqual(res["status"], "FAIL")
             self.assertTrue(any("supercharge your" in e.lower() for e in res["errors"]))
             self.assertTrue(any("john doe" in e.lower() for e in res["errors"]))
+            self.assertTrue(any("h-screen" in e.lower() for e in res["errors"]))
+            self.assertTrue(any("emoji" in e.lower() for e in res["errors"]))
 
 
 if __name__ == "__main__":

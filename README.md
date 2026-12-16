@@ -1,42 +1,44 @@
-# MyDev Design (`mydev-design`)
+# MyDev Design (`mydev-design` v2.0)
 
-> **Part of [MyDev Studio](https://github.com/mydev-studio)** — 6 Modular AI Agent Plugins for Solo Software Developers.
+> **Part of [MyDev Studio](https://github.com/mydev-studio)** — Modular AI Agent Plugins for Solo Software Developers.
 
-`mydev-design` adalah plugin **Tahap 2 (Pragmatic Architecture, Schema & API Contracts, Anti-AI-Slop UI/UX, Wireframe → High-Fidelity, Maker–Checker Design Audit, & Atomic `TASKS.md`)** untuk **Antigravity** dan **Claude Code** (`plugin.json` + `.claude-plugin/plugin.json`).
-
-Menjembatani langsung **`docs/01-plan/<slug>/`** (output `mydev-plan`) menjadi **`docs/02-design/<slug>/`** yang siap dieksekusi oleh **`mydev-build`** (Tahap 3) — tanpa *overengineering*, tanpa *AI slop*, dan tanpa *context drift*.
+`mydev-design` adalah plugin **Tahap 2 (Phase-Gated Interactive Architecture, STRIDE Threat Modeling, Production SQL & API Contracts, De-Conflicted Anti-AI-Slop UI, Wireframe → High-Fidelity, Maker–Checker Design Audit, & Atomic `TASKS.md`)** untuk **Antigravity** dan **Claude Code** (`plugin.json` + `.claude-plugin/plugin.json`).
 
 ---
 
-## Fitur Utama
+## Yang Baru di `v2.0.0`
 
-- **Pragmatic Monolith + ADR-Lite + Threat Model Lite (`ARCH.md`):** Mencegah jebakan *microservices* prematur sekaligus mengunci kontrol keamanan V1 (`TM-01..`) sebelum coding.
-- **Hybrid Bridge UI (Anti-Konflik):**
-  - Jika **`figcraft-studio`** terpasang, `detect_design_tools.py` otomatis mendeteksinya dan memanfaatkan `ui-ux-pro-max` + **FigCraft MCP** (`Page 1: Wireframes 5-State` → `Page 2: Design System` → `Page 3: High-Fidelity` → `canvas/design.figcraft`).
-  - Jika tidak terpasang, tetap jalan penuh secara mandiri dengan **Anti-Slop Design System** + **Stitch MCP / Excalidraw MCP / Markdown 5-State Blueprint**.
-- **Maker–Checker Design Audit & Improvement Loop:** Memisahkan **`ui-design-builder`** (Maker) dan **`design-auditor`** (Checker, 100-Point Anti-Slop & Usability Rubric, ambang lulus `>= 85/100`) — berlaku untuk **desain baru** maupun **redesign/improve desain eksisting** (`.figcraft`, screenshot, atau komponen UI lama).
-- **Agent-Optimized Atomic `TASKS.md`:** Menurunkan `SLICES.md` (`S-01..`) menjadi task atomik (`T-01..`) dengan **Dependency Graph**, **Path Anchoring (`<= 5` file/task)**, dan **Verification Command** wajib per task.
-- **Zero-MCP Core:** Skrip Python 3.9+ stdlib (`detect_design_tools.py`, `validate_design.py`) berjalan tanpa API key (tersedia `mcp_config.optional.json` untuk Context7, Excalidraw, Postgres, Figma).
+1. **No Silent Decisions — Interview Before Lock:**
+   Setiap fase (Fase 1 Arsitektur/STRIDE, Fase 2 DB/API/Complexity, Fase 3 Creative Direction UI & Low-Fi Wireframe Gate, Fase 4 Granularitas & DAG `TASKS.md`) **wajib berdiskusi & konfirmasi ke user lewat `ask_question`** sebelum dokumen di-lock.
+2. **Strict Plugin De-Conflict (*Delegate-If-Installed, Fallback-If-Absent*):**
+   `detect_design_tools.py` menghasilkan tabel `active_skill_resolution`:
+   - Jika **`figcraft-studio`** terpasang → seluruh design intelligence (`ui-ux-pro-max`), visual/optical/motion/microcopy craft, canvas FigCraft MCP, dan `ui-critic-audit` didelegasikan penuh ke `figcraft-studio` (**TIDAK** memuat `references/anti-slop-reference.md` sehingga 0 konflik!).
+   - Jika skill spesialis lain (`impeccable`, `supabase-postgres-best-practices`, `threat-modeling-toolkit`) terpasang → otomatis didelegasikan ke sana.
+   - Jika **Standalone (tidak ada plugin eksternal)** → otomatis memuat `references/anti-slop-reference.md` (*Text-First Copy*, font/palette pairings terkurasi, optical precision, motion laws) & aturan produksi bawaan `mydev-design`.
+3. **Engineering Depth Upgrade:**
+   - Fase 1: **C4 Lite + Trust Boundaries + 6-Kategori STRIDE (`TM-01..TM-06`)**.
+   - Fase 2: **Production SQL/Postgres Best Practices** (composite index order, pooling, RLS, Expand-safe migrations) & **Modern API Standards** (cursor pagination, idempotency, rate limit).
+   - Fase 4: Pilihan granularitas **Micro-Atomic (`<= 2` file/task)** vs **Standard Atomic (`<= 5` file/task)** + preview DAG sebelum lock.
 
 ---
 
 ## Struktur Komponen
 
 ### 1. 8 Skills Modular (`skills/`)
-1. **`design-orchestrator`** *(Entry Point Utama)* — Menjalankan 6 fase penuh hingga lolos Quality Gate.
-2. **`pragmatic-arch-adr`** — Arsitektur Modular Monolith, diagram Mermaid, folder layout per domain, `ADR-01..`, dan `Threat Model Lite`.
-3. **`schema-designer`** — ERD Mermaid, indeks berbasis *access pattern*, migrasi Day-1, dan RLS/keamanan data.
-4. **`api-contract-first`** — Kontrak REST/tRPC/CLI (`C-01..`), format error standar, validasi Zod/Pydantic, dan webhook idempotency.
-5. **`anti-slop-design-system`** — `DESIGN_SYSTEM.md`: Aesthetic Read, 3 Design Dials, 3-layer tokens, optical precision, & ban filter Anti-AI-Slop.
-6. **`wireframe-to-hifi`** — Alur 2 langkah *Low-Fi 5-State Wireframe → High-Fidelity* (FigCraft MCP / Stitch / Excalidraw / Markdown).
-7. **`design-audit-improve`** — *(Bisa dipakai mandiri untuk redesign)* Audit 100-Point Rubric + loop perbaikan otomatis bersama `ui-design-builder`.
-8. **`writing-plans`** — Menghasilkan `TASKS.md` (`T-01..`) dan `HANDOFF.md` untuk `mydev-build`.
+1. **`design-orchestrator`** *(Entry Point Utama)* — Menjalankan 6 fase interaktif dengan *Pre-Phase Interview* & *Phase Lock Gate* di setiap fase.
+2. **`pragmatic-arch-adr`** — Arsitektur Modular Monolith, C4 Lite + Trust Boundaries, `ADR-01..`, dan **STRIDE Threat Model (`TM-01..TM-06`)**.
+3. **`schema-designer`** — ERD Mermaid, composite indexing, connection pooling, migrasi Expand-safe, & RLS (*delegasi ke `supabase-postgres-best-practices` jika ada*).
+4. **`api-contract-first`** — Kontrak REST/tRPC/CLI (`C-01..`), error envelope standar, cursor pagination, validasi Zod/Pydantic, & webhook idempotency.
+5. **`anti-slop-design-system`** — Creative Direction Interview + `DESIGN_SYSTEM.md` (*delegasi ke `figcraft-studio`/`impeccable` jika ada; fallback `references/anti-slop-reference.md` jika standalone*).
+6. **`wireframe-to-hifi`** — Alur 2 langkah *Low-Fi 5-State Wireframe → User Confirmation → High-Fidelity* (FigCraft MCP / Stitch / Excalidraw / Markdown).
+7. **`design-audit-improve`** — *(Bisa dipakai mandiri untuk redesign)* Audit 100-Point Rubric (*delegasi ke `ui-critic-audit` jika `figcraft-studio` ada*) + Maker–Checker loop perbaikan.
+8. **`writing-plans`** — Granularity Interview + DAG Preview → `TASKS.md` (`T-01..`) & `HANDOFF.md` untuk `mydev-build`.
 
 ### 2. 4 Subagents Spesialis (`agents/`)
-- **`complexity-critic`** — Red-team anti-overengineering & security gate (`PRAGMATIC` / `OVER-ENGINEERED` / `SECURITY-GAP`).
-- **`ui-design-builder`** *(Maker)* — Implementasi `DESIGN_SYSTEM.md`, wireframe 5-state, Hi-Fi canvas, dan eksekusi perbaikan audit.
-- **`design-auditor`** *(Checker)* — Auditor 100-Point Anti-Slop & Usability untuk desain baru maupun desain eksisting.
-- **`plan-task-auditor`** — Auditor `TASKS.md` & `HANDOFF.md` (cek `S-xx → T-xx`, file ceiling `<= 5`, dan 0 *Out-of-Scope* leakage).
+- **`complexity-critic`** — Red-team anti-overengineering, SQL/API hygiene, & STRIDE gate.
+- **`ui-design-builder`** *(Maker)* — Implementasi `DESIGN_SYSTEM.md`, wireframe 5-state, Hi-Fi canvas, & eksekusi perbaikan audit.
+- **`design-auditor`** *(Checker)* — Auditor Anti-Slop & Usability (de-conflicted) untuk desain baru maupun desain eksisting.
+- **`plan-task-auditor`** — Auditor `TASKS.md` & `HANDOFF.md` (cek `S-xx → T-xx`, file ceiling, & 0 *Out-of-Scope* leakage).
 
 ---
 
@@ -45,7 +47,7 @@ Menjembatani langsung **`docs/01-plan/<slug>/`** (output `mydev-plan`) menjadi *
 ```text
 <project-root>/docs/02-design/<slug>/
 ├── notes/
-│   ├── 00-tool-scan.md
+│   ├── 00-tool-scan.md        # Termasuk tabel active_skill_resolution (de-conflict)
 │   ├── 01-complexity-audit.md
 │   └── 02-design-audit.md
 ├── canvas/                    # Opsional: design.figcraft, screenshots, wireframes
@@ -59,7 +61,7 @@ Menjembatani langsung **`docs/01-plan/<slug>/`** (output `mydev-plan`) menjadi *
 
 ---
 
-## Instalasi
+## Instalasi & Update
 
 ### Windows (PowerShell)
 ```powershell

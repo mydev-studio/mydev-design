@@ -1,28 +1,33 @@
 ---
 name: api-contract-first
 description: >-
-  Defines explicit, client-driven interface contracts (REST JSON, tRPC, CLI
-  commands, or library APIs) with standard error envelopes, input validation
-  rules, auth requirements, and F-xx/AC-xx traceability at
+  Interactive Phase 2 interface contract skill bound to ARCH.md and
+  DATA_MODEL.md. Interviews the user on contract style, pagination, and error
+  handling before locking REST/tRPC/CLI contracts (C-01..), standard error
+  envelopes, boundary validation, rate-limit, and webhook idempotency at
   docs/02-design/<slug>/CONTRACTS.md.
 ---
 
 # API & Interface Contract-First (`CONTRACTS.md`)
 
-Lock interface boundaries before coding so frontend, backend, CLI, and automated tests never guess payload shapes or error formats.
+Lock interface boundaries before UI design or coding so frontend, backend, CLI, and automated tests share one unambiguous contract aligned with `ARCH.md` and `DATA_MODEL.md`.
 
-## Required Inputs
-- `docs/01-plan/<slug>/SPEC.md` (`F-xx`, `AC-xx`, `EC-xx`)
-- `docs/02-design/<slug>/ARCH.md` & `DATA_MODEL.md`
-- Template: `templates/CONTRACTS.template.md`
+## Mandatory Pre-Write Interview (Via `ask_question`)
+Before drafting `CONTRACTS.md`, confirm with the user:
+1. **Contract Style (Consistent with `ARCH.md`):** REST JSON (`/api/v1/...`), End-to-End Typed RPC (`tRPC` / Next.js Server Actions), CLI Commands/Flags, or Library API.
+2. **Pagination & Filtering Standard:** Cursor-based pagination *(Recommended for live lists)* vs Offset pagination + hard max page size cap (e.g., `limit <= 100` for STRIDE DoS `TM-05`).
+3. **External Webhooks & Idempotency:** Confirm all third-party callbacks (Stripe/Midtrans/Lemon Squeezy/GitHub) requiring HMAC verification & `event_id` deduplication.
 
-## Authoring Rules
-1. **One Standard Error Envelope:** Define a single predictable error structure (`code`, `message`, optional `details`) used across every endpoint or command.
+## Production Contract Standards
+1. **Single Standard Error Envelope:** One predictable shape across every endpoint/command (aligned to RFC 9457 / structured JSON `{ error: { code, message, details } }`) — never leak raw stack traces or SQL errors (`TM-04`).
 2. **Contract IDs (`C-01`, `C-02`, ...):**
-   - Every core user action in `SPEC.md` maps to an explicit contract `C-xx` referencing its `F-xx` and `AC-xx` IDs.
-   - Specify: method/route (or CLI flags/args), auth requirement (`Required | Public | Webhook HMAC`), concrete realistic request example, success response + status code, and explicit error cases (`400`, `401`, `403`, `404`, `409`, `429`).
-3. **Solo Cheat Code (Shared Types):** When using a unified TypeScript/Python stack, specify schema-first validation (e.g., Zod / Pydantic / tRPC) as the single runtime + static contract instead of hand-maintaining verbose duplicate YAML specs.
-4. **External Webhooks & Idempotency:** If integrating Stripe, Midtrans, Lemon Squeezy, or external webhooks, explicitly define signature verification and idempotency keys (`event_id` deduplication) so retries never corrupt state.
+   - Map every core `F-xx` / `AC-xx` action to an explicit contract `C-xx`.
+   - Specify: HTTP method + route (or CLI subcommand + flags), Auth & Ownership rule (`TM-01`/`TM-06`), realistic domain Request JSON, Success Response + exact HTTP/exit code, Pagination/Limit cap, and concrete Error Cases (`400`, `401`, `403`, `404`, `409`, `429`).
+3. **Schema-First Boundary Validation:** Declare exact runtime validation layer (`Zod` / `Pydantic` / `valibot`) enforcing types, string lengths, and numeric bounds at every entry boundary (`TM-02`).
+4. **Idempotency & Safe Retries:** State idempotency key strategy (`Idempotency-Key` header or `event_id` unique DB constraint) for payment, creation, and webhook endpoints.
+
+## Phase 2 Lock Confirmation
+After `complexity-critic` audits `ARCH.md` + `DATA_MODEL.md` + `CONTRACTS.md`, present the summary AND any critic recommendations to the user via `ask_question` before advancing to Phase 3.
 
 ## Output
 Save to `<workspace-root>/docs/02-design/<slug>/CONTRACTS.md`.
