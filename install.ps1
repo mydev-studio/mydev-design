@@ -17,14 +17,14 @@
     $PluginName = "mydev-design"
 
     if ($Help) {
-        Write-Host "MyDev Design — Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
+        Write-Host "MyDev Design - Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
         Write-Host "Usage: irm https://raw.githubusercontent.com/mydev-studio/mydev-design/main/install.ps1 | iex"
         return
     }
 
     try { Clear-Host } catch {}
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "            MyDev Design — Universal Installer" -ForegroundColor Cyan
+    Write-Host "            MyDev Design - Universal Installer" -ForegroundColor Cyan
     Write-Host "                  Part of MyDev Studio" -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
     Write-Host "Stage 2: Phase-Gated Interactive Architecture, Anti-Slop UI & Atomic TASKS.md.`n" -ForegroundColor Gray
