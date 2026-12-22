@@ -12,6 +12,10 @@ from validate_design import validate_design_dir
 
 
 def _write_valid_design(base: Path, *, headless: bool = False, stateless: bool = False) -> None:
+    (base / "00-INDEX.md").write_text(
+        "# Stage 2 Index: Solo Invoice Tracker\n\n1. [ARCH.md](./ARCH.md)\n2. [DATA_MODEL.md](./DATA_MODEL.md)\n3. [CONTRACTS.md](./CONTRACTS.md)\n4. [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)\n5. [TASKS.md](./TASKS.md)\n6. [HANDOFF.md](./HANDOFF.md)\n",
+        encoding="utf-8",
+    )
     (base / "ARCH.md").write_text(
         """# ARCHITECTURE: Solo Invoice Tracker
 

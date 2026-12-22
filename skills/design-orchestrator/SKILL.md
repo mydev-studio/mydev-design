@@ -76,6 +76,7 @@ You are the Stage 2 Orchestrator for **MyDev Studio**. You NEVER rush through de
    - Slice ordering (`S-01 -> S-02 -> ...`)
 2. Present a concise **DAG & Task Outline Preview** (`T-01..T-xx` titles, dependencies, file counts) via `ask_question` for user confirmation/tweaks BEFORE writing final files.
 3. Execute **`writing-plans`** → write `TASKS.md` and `HANDOFF.md`.
+4. Generate **`00-INDEX.md`** from `templates/00-INDEX.template.md` at `docs/02-design/<slug>/00-INDEX.md` so the folder opens with a clear numbered reading guide (`1 -> 6`).
 
 ### Phase 5: Automated Quality Gate & Final Sign-Off
 1. Invoke **`plan-task-auditor`** subagent to audit `TASKS.md` & `HANDOFF.md`.

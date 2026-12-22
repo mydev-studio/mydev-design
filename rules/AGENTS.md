@@ -10,6 +10,7 @@ All Stage 2 deliverables MUST be written to the active project root under:
 
 ```text
 <workspace-root>/docs/02-design/<slug>/
+├── 00-INDEX.md                # Start Here: numbered Reading Order (1 -> 6) & clickable links
 ├── notes/
 │   ├── 00-tool-scan.md        # Upstream plan, detected plugins & active_skill_resolution table
 │   ├── 01-complexity-audit.md # Complexity Critic red-team (ARCH + DATA + CONTRACTS)

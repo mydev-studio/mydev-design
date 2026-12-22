@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 REQUIRED_FILES = (
+    "00-INDEX.md",
     "ARCH.md",
     "DATA_MODEL.md",
     "CONTRACTS.md",
