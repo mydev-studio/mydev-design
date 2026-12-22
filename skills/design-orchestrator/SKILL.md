@@ -31,7 +31,9 @@ You are the Stage 2 Orchestrator for **MyDev Studio**. You NEVER rush through de
    python <plugin-dir>/scripts/detect_design_tools.py <workspace-root>
    ```
    Save full report (including `active_skill_resolution`) to `notes/00-tool-scan.md`.
-3. Read upstream Stage 1 files (`PRD.md`, `SPEC.md`, `SLICES.md`, `RISKS.md`, `HANDOFF.md`) if present.
+3. Read upstream Stage 1 files (`PRD.md`, `DOMAIN.md`, `USER_FLOWS.md`, `PROCESS_FLOWS.md`, `SPEC.md`, `SLICES.md`, `RISKS.md`, `HANDOFF.md`) if present.
+   - Use `DOMAIN.md` (Ubiquitous Language, `BR-xx`, RBAC, State Machines) & `PROCESS_FLOWS.md` (`PF-xx`, `SEQ-xx`) directly in Phase 1–2 (`ARCH.md`, `DATA_MODEL.md`, `CONTRACTS.md`).
+   - Use `USER_FLOWS.md` (`SCR-01..` Screen/Route Map & User Journey) directly in Phase 3 (`DESIGN_SYSTEM.md`, Low-Fi -> Hi-Fi Wireframes).
    - If invoked for **standalone Redesign / Audit Existing Design** without Stage 1 docs, jump directly to **`design-audit-improve`** (respecting `active_skill_resolution`).
 4. Confirm with the user via `ask_question`: detected UI vs Headless mode and active plugin delegation (e.g., *"Detected `figcraft-studio` -> will delegate Phase 3 canvas & `ui-ux-pro-max` there; proceed?"*).
 

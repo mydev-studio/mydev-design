@@ -25,7 +25,7 @@ Before drafting `DATA_MODEL.md`, confirm with the user:
 1. **ORM / Migration Tool:** e.g., Drizzle, Prisma, SQLAlchemy/Alembic, raw SQL/goose (consistent with `ARCH.md`).
 2. **Deletion & Audit Policy:** Soft-delete (`deleted_at`) vs Hard-delete (`ON DELETE CASCADE / RESTRICT`)? Standard `created_at` / `updated_at` timestamps?
 3. **Data Isolation Strategy:** Postgres Row-Level Security (RLS) vs application-layer `WHERE user_id = $1` scoping (or both for defense-in-depth).
-4. **Core Entities Confirmation:** Walk through the proposed core tables & 1:N / M:N relationships derived from `SPEC.md` before locking the ERD.
+4. **Core Entities Confirmation:** Walk through the proposed core tables, status enums/state transitions, and 1:N / M:N relationships derived from `DOMAIN.md` (Ubiquitous Language, `BR-xx`, Roles, State Machines) and `SPEC.md` before locking the ERD.
 
 ## Production SQL & Schema Best Practices (Standalone Fallback)
 1. **Visual ERD (Mermaid `erDiagram`):** Map every entity, PK (`uuid` or `bigint`), FK, and cardinality cleanly.

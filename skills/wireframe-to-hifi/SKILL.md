@@ -25,7 +25,7 @@ Never jump straight into High-Fidelity before locking layout hierarchy, real dom
 - **Tier 0 — Markdown 5-State Blueprint *(Zero-MCP Standalone Fallback)*:** Document Mermaid flow, layout grid structure, Text-First microcopy, and full **5-State UI Matrix** inside `DESIGN_SYSTEM.md`.
 
 ## Step 2: Mandatory Low-Fi 5-State Checkpoint (Ask User Before Hi-Fi!)
-1. Build **Low-Fi Wireframes** covering all **5 states** (*Ideal, Empty/Zero-Data with CTA, Geometry-Matched Skeleton Loading, Actionable Error/Offline, Stress/Overflow*).
+1. Derive every V1 screen, route, and primary CTA from `docs/01-plan/<slug>/USER_FLOWS.md` (`SCR-01..` Screen/Route Map & User Journey) if present, then build **Low-Fi Wireframes** covering all **5 states** (*Ideal, Empty/Zero-Data with CTA, Geometry-Matched Skeleton Loading, Actionable Error/Offline, Stress/Overflow*).
 2. **STOP & CONFIRM VIA `ask_question`:** Show the Low-Fi wireframe screenshots / screen flow to the user and ask: *"Does the screen flow, layout density, and 5-state coverage match your expectation before upgrading to High-Fidelity?"*
 3. Apply any requested layout changes FIRST, then build **High-Fidelity** screens.
 
