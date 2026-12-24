@@ -179,6 +179,23 @@ def validate_design_dir(design_dir: Path, plan_dir: Path | None = None) -> dict[
                 if pattern.search(scannable):
                     errors.append(f"DESIGN_SYSTEM.md: detected {label}")
 
+            # Verify Modular HTML Design Studio completeness when HTML backend is declared
+            is_html_studio = bool(
+                re.search(
+                    r"(?:canvas|prototype)\s*backend\s*used\*?\*?\s*:\*?\*?.*?(?:html\s*(?:workbench|design\s*studio|prototype)|hybrid)",
+                    ds_lower,
+                )
+            )
+            if is_html_studio:
+                canvas_dir = design_dir / "canvas"
+                if not canvas_dir.is_dir():
+                    errors.append("DESIGN_SYSTEM.md declares HTML Studio backend, but 'canvas/' folder is missing")
+                else:
+                    for studio_file in ("index.html", "tokens.css", "design-system.html", "wireframe.html", "prototype.html"):
+                        sf = canvas_dir / studio_file
+                        if not sf.is_file() or not sf.read_text(encoding="utf-8", errors="replace").strip():
+                            errors.append(f"HTML Design Studio missing required file: canvas/{studio_file}")
+
     # 7. TASKS.md checks (Granularity-aware atomic ceiling, Path Anchoring, Verification, S-xx traceability)
     task_blocks: list[tuple[str, str]] = []
     if "TASKS.md" in contents:

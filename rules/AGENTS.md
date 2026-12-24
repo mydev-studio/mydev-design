@@ -15,7 +15,7 @@ All Stage 2 deliverables MUST be written to the active project root under:
 │   ├── 00-tool-scan.md        # Upstream plan, detected plugins & active_skill_resolution table
 │   ├── 01-complexity-audit.md # Complexity Critic red-team (ARCH + DATA + CONTRACTS)
 │   └── 02-design-audit.md     # Maker-Checker Visual/UX Audit & Improvement Log (/100)
-├── canvas/                    # Optional visual exports: HTML workbench (explorations/, wireframe.html, prototype.html, tokens.css) and/or design.figcraft
+├── canvas/                    # Optional visual exports: HTML Design Studio (index.html, tokens.css, design-system.html, wireframe.html, prototype.html, explorations/) and/or design.figcraft
 ├── ARCH.md                    # Pragmatic Monolith + C4/Mermaid + ADR-01.. + STRIDE Threat Model
 ├── DATA_MODEL.md              # ERD Mermaid + Production SQL/Indexes + Migrations + RLS (or N/A Stateless)
 ├── CONTRACTS.md               # REST/tRPC/CLI Contracts + Standard Error Envelope + Pagination/Idempotency

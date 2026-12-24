@@ -1,38 +1,42 @@
 ---
 name: html-prototype-workbench
 description: >-
-  Interactive HTML/CSS/Tailwind UI prototyping skill for Stage 2 (mydev-design).
-  Produces file://-ready self-contained HTML prototypes with Screen (SCR-xx),
-  5-State (Ideal/Empty/Loading/Error/Overflow), Light/Dark, and Desktop/Mobile
-  375px switchers, optional 2-3 Vibe Exploration previews, reusable tokens.css
-  for Stage 3, and 2-Layer Token-Saving Deterministic Audits
-  (audit_html_prototype.py + optional check_html_geometry.mjs).
+  Modular HTML Design Studio skill for Stage 2 (mydev-design). Replaces static
+  Figma/FigCraft redrawing with a file://-ready 5-page HTML Studio under
+  canvas/: index.html (Figma-like Pages sidebar), tokens.css (Single Source of
+  Truth), design-system.html (reusable Mini Storybook with Copy CSS/HTML/SVG),
+  wireframe.html (Low-Fi 5-state), prototype.html (Hi-Fi clickable screens),
+  optional explorations/vibe-*.html, and 2-Layer Token-Saving Audits.
 ---
 
-# HTML Interactive Prototype Workbench (`html-prototype-workbench`)
+# HTML Design Studio Workbench (`html-prototype-workbench`)
 
-Use this skill whenever the user chooses **Interactive HTML Prototype** or **Hybrid (HTML Screens + FigCraft Icons/Board)** in Phase 3 of `design-orchestrator`.
+Use this skill whenever the user chooses **HTML Design Studio (Interactive HTML)** or **Hybrid (HTML Studio + FigCraft Icons/Logo)** in Phase 3 of `design-orchestrator`.
+
+It eliminates double-work (*brainstorm in HTML → redraw in FigCraft*) by turning `docs/02-design/<slug>/canvas/` into a complete, `file://`-ready **5-Page Design Studio** with reusable components and zero translation loss to Stage 3 (`mydev-build`).
 
 ## De-Conflict Rule (Visual Craft vs Medium)
 - **Visual Craft Authority (Strict De-Conflict):**
   - Check `notes/00-tool-scan.md` (`active_skill_resolution.ui_design_system`).
-  - **If `figcraft-studio` IS installed:** Still run `ui-ux-pro-max/scripts/search.py` and follow `figcraft-studio`'s visual craft rules (`design-taste-frontend`, `ui-optical-polish`, `ux-writing-microcopy`, `ui-motion-choreography`) when authoring the HTML/CSS tokens. **DO NOT load `mydev-design/references/anti-slop-reference.md`.**
+  - **If `figcraft-studio` IS installed:** Still run `ui-ux-pro-max/scripts/search.py` and follow `figcraft-studio`'s visual craft rules (`design-taste-frontend`, `ui-optical-polish`, `ux-writing-microcopy`, `ui-motion-choreography`) when authoring the HTML/CSS studio. **DO NOT load `mydev-design/references/anti-slop-reference.md`.**
   - **If standalone:** Load `mydev-design/references/anti-slop-reference.md`.
-- **Prototyping Medium:** Build self-contained, `file://`-ready HTML + CSS files under `docs/02-design/<slug>/canvas/`.
 
 ---
 
-## Phased Output Layout (`docs/02-design/<slug>/canvas/`)
+## Modular 5-Page HTML Design Studio Layout (`docs/02-design/<slug>/canvas/`)
+
+Starter templates live in `templates/html-studio/`:
 
 ```text
 docs/02-design/<slug>/canvas/
-├── explorations/              # Optional (when user opts in during Phase 3 Interview)
-│   ├── vibe-a.html            # Mini preview of Primary Screen in Aesthetic Direction A
-│   ├── vibe-b.html            # Mini preview of Primary Screen in Aesthetic Direction B
-│   └── vibe-c.html            # Optional 3rd direction
-├── wireframe.html             # Step 1: Low-Fi grayscale 5-state interactive workbench
-├── tokens.css                 # Step 2: 3-Layer CSS custom properties (ready to reuse in Stage 3)
-├── prototype.html             # Step 2: Hi-Fi interactive workbench (all SCR-xx + 5-State + 375px)
+├── index.html                 # Studio Hub (Figma-style Sidebar: 5 Pages + Theme/375px/Hide bar)
+├── tokens.css                 # Single Source of Truth (3-layer Light/Dark CSS vars -> copy to Stage 3)
+├── design-system.html         # Page 4: Reusable Mini Storybook (Colors+WCAG, Type, Radius, Components, 24px SVGs + Copy buttons)
+├── wireframe.html             # Page 3: Low-Fi grayscale 5-state interactive wireframes (SCR-01..)
+├── prototype.html             # Page 5: Hi-Fi clickable screens consuming ./tokens.css (SCR-01.. + 5-State + 375px)
+├── explorations/              # Page 2 (Optional): 2-3 quick single-screen vibe previews
+│   ├── vibe-a.html
+│   └── vibe-b.html
 └── screenshots/               # Optional: desktop.png & mobile-375.png captured by Layer 2 audit
 ```
 
@@ -40,49 +44,43 @@ docs/02-design/<slug>/canvas/
 
 ## Execution Pipeline
 
-### Step 0 (Optional): Vibe Exploration Brainstorming
-- **Always offer in Phase 3 Interview (`ask_question`):** *"Want 2–3 quick HTML Vibe Explorations of the main screen first so you can compare visually in the browser, or lock 1 direction directly?"*
-- If the user opts in:
-  - Generate **2–3 lightweight single-screen previews** (`canvas/explorations/vibe-a.html`, `vibe-b.html`, optional `vibe-c.html`) using the **primary Golden Path screen (`SCR-02`)** only — keep them crisp and distinct in palette, typography, and density.
-  - Ask the user via `ask_question` to pick their favorite (or combine traits) BEFORE writing `tokens.css` and `wireframe.html`.
+### Step 0 (Optional): Vibe Exploration Brainstorming (`explorations/`)
+- **Always offer in Phase 3 Interview (`ask_question`):** *"Want 2–3 quick single-screen HTML Vibe Explorations (`explorations/vibe-a..c.html`) to compare visually in the browser first, or lock 1 direction directly?"*
+- If opted in: build 2–3 crisp previews of the primary Golden Path screen (`SCR-02`), link them inside `index.html`'s **2. Explorations** tab with a `SELECTED` badge on the user's chosen direction so design rationale stays documented.
 
-### Step 1: Low-Fi 5-State Interactive Wireframe (`canvas/wireframe.html`)
-- Base on `templates/prototype-workbench.template.html` and map **every `SCR-xx`** from `docs/01-plan/<slug>/USER_FLOWS.md`.
-- Use neutral grayscale styling so structure, layout density, information hierarchy, primary CTA, and all **5 States (`ideal`, `empty`, `loading`, `error`, `overflow`)** take center stage.
-- **STOP & CONFIRM VIA `ask_question`:** Let the user open `canvas/wireframe.html` directly in their browser (`file://`) and approve screen flow, layout density, and 5-state coverage before upgrading to Hi-Fi.
+### Step 1: Low-Fi 5-State Wireframes (`canvas/wireframe.html`) + Studio Hub (`canvas/index.html`)
+- Copy/adapt `templates/html-studio/wireframe.html` and map **every `SCR-xx`** from `docs/01-plan/<slug>/USER_FLOWS.md`.
+- Neutral grayscale boxes covering all **5 States (`ideal`, `empty`, `loading`, `error`, `overflow`)**.
+- **STOP & CONFIRM VIA `ask_question`:** Let the user open `canvas/wireframe.html` (or `canvas/index.html`) directly via `file://` and approve screen flow, layout density, and 5-state coverage BEFORE upgrading to Hi-Fi!
 
-### Step 2: Design Tokens (`canvas/tokens.css`) & Hi-Fi Prototype (`canvas/prototype.html`)
-1. Write **`canvas/tokens.css`** containing clean CSS custom properties for `:root` (Light) and `[data-theme="dark"]` (Dark):
-   - Required semantic tokens for automated WCAG AA verification: `--bg`, `--surface`, `--border`, `--text-primary`, `--text-muted`, `--accent`, `--accent-fg`, `--success`, `--warning`, `--danger`.
-   - Typography variables (`--font-display`, `--font-body`, `--font-mono`), spacing, and concentric radius tokens (`--radius-outer`, `--radius-inner`).
-2. Write **`canvas/prototype.html`** referencing `./tokens.css` (and inlining key tokens as fallback so it works cleanly even if copied standalone):
-   - **Collapsible Workbench Toolbar** (`[data-workbench-bar]`, with hide toggle `[data-workbench-hide]` and `?audit=1` auto-hide support for clean screenshots):
-     - **Screen Switcher** for every `SCR-xx` (`data-screen="SCR-01"`, etc.) + real clickable navigation links/buttons inside the UI.
-     - **5-State Switcher** (`data-state="ideal|empty|loading|error|overflow"`).
-     - **Theme Toggle** (`Light` / `Dark`) & **Viewport Frame Toggle** (`Desktop 100%` / `Mobile 375px`).
-   - **Hard HTML Craft Rules:**
-     - `<meta name="viewport" content="width=device-width, initial-scale=1.0">` mandatory.
-     - Use `min-h-[100dvh]` (STRICTLY ban `h-screen`).
-     - Inline `24x24` `<svg>` vector icons ONLY (STRICTLY ban raw UI emojis).
-     - Apply `tabular-nums` on prices, metrics, timers, and table numbers.
-     - Include `@media (prefers-reduced-motion: reduce)` handling.
-     - Realistic domain microcopy and verb+object CTAs only (zero `Lorem ipsum`, `John Doe`, `"Supercharge"`, or generic `"Submit"`).
+### Step 2: Single Source of Truth Tokens (`canvas/tokens.css`) & Reusable Design System (`canvas/design-system.html`)
+1. Write **`canvas/tokens.css`** (from `templates/html-studio/tokens.css`):
+   - Define `:root` (Light) and `[data-theme="dark"]` (Dark) semantic tokens (`--bg`, `--surface`, `--border`, `--text-primary`, `--text-muted`, `--accent`, `--accent-fg`, `--success`, `--warning`, `--danger`), typography variables, and concentric radius (`--radius-outer`, `--radius-inner`).
+2. Write **`canvas/design-system.html`** (from `templates/html-studio/design-system.html`), linking `./tokens.css`:
+   - **Colors (`data-ds-section="colors"`):** Swatches for Light/Dark with click-to-copy CSS variable (`data-copy-text`).
+   - **Typography & Concentric Radius (`data-ds-section="typography"`):** Display/H1/H2/Body/Caption/`tabular-nums` specimen + `R_outer = R_inner + Padding` visual proof.
+   - **Reusable Component Kit (`data-ds-section="components"`):** Buttons (`Primary/Secondary/Ghost/Danger/Disabled`), Form Inputs (`Default/Error` citing `BR-xx`), Domain Status Badges (aligned to `DOMAIN.md` State Machine), and 5-State Feedback Patterns (`Empty/Skeleton/Error`) — each with **Copy HTML (`data-copy-target`)** buttons for Stage 3!
+   - **24px Vector Icon Gallery (`data-ds-section="icons"`):** Inline `<svg>` icons only (zero UI emojis) with **Copy SVG (`data-copy-svg`)** buttons!
 
-### Step 3: 2-Layer Token-Saving Deterministic Audit (Before Any Vision Tokens!)
-Never dump full DOM trees or multiple unverified screenshots into an LLM. Run in strict order:
+### Step 3: High-Fidelity Prototype (`canvas/prototype.html`) & Finalize Studio Hub (`canvas/index.html`)
+1. Write **`canvas/prototype.html`** (from `templates/html-studio/prototype.html`), strictly linking `./tokens.css` and reusing exact component patterns from `design-system.html`:
+   - Covers every `SCR-xx` (`data-screen="SCR-xx"`), all 5 states (`data-state="ideal|empty|loading|error|overflow"`), clickable internal navigation (`data-nav-to`), Light/Dark toggle, Mobile `375px` frame, `min-h-[100dvh]` (ban `h-screen`), `tabular-nums`, inline 24px SVGs, and `?audit=1` toolbar auto-hide.
+2. Finalize **`canvas/index.html`** (from `templates/html-studio/index.html`):
+   - Populate **1. Overview & Flows** with Aesthetic Read, 3 Design Dials, and clickable `SCR-01..` jump cards (to Low-Fi & Hi-Fi).
+   - Wire Sidebar Pages (`Overview`, `Explorations`, `Wireframes`, `Design System`, `High-Fidelity`) so the user can review the entire design studio from a single `file://` entry point!
 
-1. **Layer 1 — Deterministic Static & WCAG Contrast Math (~150 tokens, 0.1s, always run):**
+### Step 4: 2-Layer Token-Saving Deterministic Studio Audit (Before Any Vision Tokens!)
+1. **Layer 1 — Full Studio Static & WCAG Contrast Math (~150 tokens, 0.1s, always run):**
    ```bash
-   python <plugin-dir>/scripts/audit_html_prototype.py <workspace-root>/docs/02-design/<slug>/canvas/prototype.html --tokens <workspace-root>/docs/02-design/<slug>/canvas/tokens.css --user-flows <workspace-root>/docs/01-plan/<slug>/USER_FLOWS.md
+   python <plugin-dir>/scripts/audit_html_prototype.py <workspace-root>/docs/02-design/<slug>/canvas --user-flows <workspace-root>/docs/01-plan/<slug>/USER_FLOWS.md
    ```
-   Fix every reported error (WCAG contrast `< 4.5:1`, missing `SCR-xx`, missing 5-state, `h-screen`, raw emoji, placeholder) until exit code `0`.
+   Verifies all 5 Studio files (`index.html`, `tokens.css`, `design-system.html`, `wireframe.html`, `prototype.html`), exact WCAG 2.1 AA contrast ratios (`>= 4.5:1`), Design System reusable sections & SVGs, `SCR-xx` parity, 5-State coverage, and zero AI slop! Fix until exit code `0`.
 
 2. **Layer 2 — Optional Headless Browser Geometry Probe (~200 tokens JSON, ~2s):**
-   If Node + Playwright (or system Chromium/Edge) is available, run:
    ```bash
    node <plugin-dir>/scripts/check_html_geometry.mjs <workspace-root>/docs/02-design/<slug>/canvas/prototype.html --screenshots-dir <workspace-root>/docs/02-design/<slug>/canvas/screenshots
    ```
-   Inspect ONLY the compact JSON defect report (horizontal overflow at `375px`/`1440px`, text clipping, `< 44px` mobile touch targets, console errors). Fix surgically until `0` defects.
+   Checks real rendered Desktop (`1440px`) & Mobile (`375px`) horizontal overflow, text clipping, `< 44px` mobile touch targets, and console errors; saves local PNG screenshots without dumping DOM trees.
 
 3. **Layer 3 — Final Checker Handoff (`design-auditor`):**
-   Hand off Layer 1 + Layer 2 compact audit reports (and optionally `canvas/screenshots/desktop.png` + `mobile-375.png` once geometry is 100% green) to **`design-auditor`** for final 100-Point scoring (`>= 85/100`) and `notes/02-design-audit.md`.
+   Pass compact Layer 1 + Layer 2 outputs (and optional final screenshots once geometry is 100% green) to **`design-auditor`** for final 100-Point scoring (`>= 85/100`) and `notes/02-design-audit.md`.

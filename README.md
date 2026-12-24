@@ -1,10 +1,22 @@
-# MyDev Design (`mydev-design` v2.1)
+# MyDev Design (`mydev-design` v2.2)
 
 > **Part of [MyDev Studio](https://github.com/mydev-studio)** — Modular AI Agent Plugins for Solo Software Developers.
 
 `mydev-design` adalah plugin **Tahap 2 (Phase-Gated Interactive Architecture, STRIDE Threat Modeling, Production SQL & API Contracts, De-Conflicted Anti-AI-Slop UI, Wireframe → High-Fidelity, Maker–Checker Design Audit, & Atomic `TASKS.md`)** untuk **Antigravity** dan **Claude Code** (`plugin.json` + `.claude-plugin/plugin.json`).
 
 ---
+
+## Yang Baru di `v2.2.0`
+
+- **Modular 5-Page HTML Design Studio (`templates/html-studio/` — Pengganti Redrawing FigCraft):**
+  - Buka **`canvas/index.html`** di browser (`file://`-ready, 0 server) untuk tampilan workspace 5-Page ala Figma/FigCraft:
+    1. **Overview & Flows** — Aesthetic Read, 3 Design Dials, & kartu Screen Map (`SCR-01..`) klik langsung lompat ke Low-Fi / Hi-Fi.
+    2. **Explorations** *(opsional)* — Arsip perbandingan 2–3 mini varian vibe (`explorations/vibe-*.html`) + badge `SELECTED`.
+    3. **Wireframes (Low-Fi 5-State)** — `canvas/wireframe.html` struktural grayscale + switcher 5-state.
+    4. **Design System (Mini Storybook)** — `canvas/design-system.html` + `canvas/tokens.css` berisi Color Swatches (WCAG AA + Copy CSS Var), Typography (`tabular-nums`), Concentric Radius, Live Component Kit (Buttons, Inputs, Domain Badges, Feedback + Copy HTML), dan 24px SVG Icon Gallery (Copy SVG).
+    5. **High-Fidelity Prototype** — `canvas/prototype.html` yang mengonsumsi `tokens.css` yang sama (klik navigasi layar, 5-State, Light/Dark, Mobile `375px`).
+- **Studio-Aware Audit (`audit_html_prototype.py` & `validate_design.py`):**
+  - `audit_html_prototype.py <canvas-dir>` otomatis memverifikasi seluruh 5 file Studio, kontras WCAG 2.1 AA pada `tokens.css`, kelengkapan section reusable di `design-system.html`, dan parity `SCR-xx` di `prototype.html`.
 
 ## Yang Baru di `v2.1.0`
 
@@ -61,7 +73,7 @@
 │   ├── 00-tool-scan.md        # Termasuk tabel active_skill_resolution (de-conflict)
 │   ├── 01-complexity-audit.md
 │   └── 02-design-audit.md
-├── canvas/                    # Opsional: HTML workbench (explorations/, wireframe.html, prototype.html, tokens.css, screenshots/) dan/atau design.figcraft
+├── canvas/                    # Opsional: HTML Design Studio (index.html, tokens.css, design-system.html, wireframe.html, prototype.html, explorations/, screenshots/) dan/atau design.figcraft
 ├── ARCH.md
 ├── DATA_MODEL.md
 ├── CONTRACTS.md

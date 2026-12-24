@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low-Fi Wireframes (5-State) — {{PROJECT_TITLE}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F4F4F5;
+      --surface: #FFFFFF;
+      --border: #A1A1AA;
+      --text-primary: #18181B;
+      --text-muted: #52525B;
+      --accent: #27272A;
+      --accent-fg: #FFFFFF;
+    }
+    body { background: var(--bg); color: var(--text-primary); font-family: ui-sans-serif, system-ui, sans-serif; }
+    .wf-box { border: 1.5px dashed var(--border); background: var(--surface); border-radius: 8px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [data-screen], [data-state] { display: none; }
+    [data-screen].is-active, [data-state].is-active { display: block; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-[100dvh] antialiased">
+  <header data-workbench-bar class="sticky top-0 z-40 border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2" style="background: var(--surface); border-color: var(--border);">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-bold uppercase tracking-wider">LOW-FI WIREFRAME</span>
+      <select id="wf-screen" aria-label="Select wireframe screen" class="border rounded px-2 py-1 min-h-[36px]" style="border-color: var(--border);">
+        <option value="SCR-01">SCR-01: Entry / Sign In</option>
+        <option value="SCR-02" selected>SCR-02: Core Workspace</option>
+      </select>
+      <div class="inline-flex rounded border overflow-hidden" style="border-color: var(--border);" role="group" aria-label="Wireframe 5-state switcher">
+        <button type="button" data-pick-state="ideal" class="px-2.5 py-1.5 font-medium">Ideal</button>
+        <button type="button" data-pick-state="empty" class="px-2.5 py-1.5 font-medium">Empty</button>
+        <button type="button" data-pick-state="loading" class="px-2.5 py-1.5 font-medium">Loading</button>
+        <button type="button" data-pick-state="error" class="px-2.5 py-1.5 font-medium">Error</button>
+        <button type="button" data-pick-state="overflow" class="px-2.5 py-1.5 font-medium">Overflow</button>
+      </div>
+    </div>
+    <span style="color: var(--text-muted);">Structure &amp; 5-State Checkpoint (Grayscale)</span>
+  </header>
+
+  <main class="p-6 max-w-5xl mx-auto">
+    <section data-screen="SCR-01" class="max-w-md mx-auto space-y-4">
+      <div class="wf-box p-6 space-y-4" data-state="ideal">
+        <p class="text-xs font-mono" style="color: var(--text-muted);">[SCR-01 · /login]</p>
+        <h1 class="text-lg font-bold">Sign in to Workspace</h1>
+        <div class="border rounded p-2.5 text-xs" style="border-color: var(--border);">Input: Work Email</div>
+        <button type="button" data-nav-to="SCR-02" class="w-full min-h-[44px] rounded font-semibold text-sm" style="background: var(--accent); color: var(--accent-fg);">Continue to Workspace</button>
+      </div>
+      <div class="wf-box p-6 text-sm" data-state="empty">No active session found. Enter email to begin.</div>
+      <div class="wf-box p-6 space-y-2" data-state="loading"><div class="h-6 bg-zinc-200 rounded w-1/2"></div><div class="h-10 bg-zinc-200 rounded"></div></div>
+      <div class="wf-box p-6 text-sm font-medium" data-state="error" role="alert">[ERROR] Invalid credentials. Preserve input &amp; allow retry.</div>
+      <div class="wf-box p-6 text-sm" data-state="overflow"><p class="truncate">very-long-organizational-email-address-stress-test@enterprise-subdomain.co.id</p></div>
+    </section>
+
+    <section data-screen="SCR-02" class="space-y-4">
+      <div class="wf-box p-4 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono" style="color: var(--text-muted);">[SCR-02 · /dashboard]</p>
+          <h1 class="text-lg font-bold">Workspace Overview</h1>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded text-sm font-semibold" style="background: var(--accent); color: var(--accent-fg);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Create Record</span>
+        </button>
+      </div>
+      <div data-state="ideal" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="wf-box p-4"><p class="text-xs" style="color: var(--text-muted);">KPI Slot 1</p><p class="text-xl font-bold tabular-nums mt-1">Rp 14.500.000</p></div>
+        <div class="wf-box p-4"><p class="text-xs" style="color: var(--text-muted);">KPI Slot 2</p><p class="text-xl font-bold tabular-nums mt-1">12 Active</p></div>
+        <div class="wf-box p-4"><p class="text-xs" style="color: var(--text-muted);">KPI Slot 3</p><p class="text-xl font-bold tabular-nums mt-1">3 Pending</p></div>
+      </div>
+      <div data-state="empty" class="wf-box p-8 text-center space-y-2">
+        <p class="font-semibold">Empty State: Zero Records</p>
+        <p class="text-xs" style="color: var(--text-muted);">Primary CTA guides user to create first item.</p>
+      </div>
+      <div data-state="loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="wf-box p-4 h-24 bg-zinc-200 animate-pulse"></div>
+        <div class="wf-box p-4 h-24 bg-zinc-200 animate-pulse"></div>
+        <div class="wf-box p-4 h-24 bg-zinc-200 animate-pulse"></div>
+      </div>
+      <div data-state="error" class="wf-box p-4 text-sm font-medium" role="alert">[ERROR BANNER] Failed to load workspace data. [Retry Action]</div>
+      <div data-state="overflow" class="wf-box p-4">
+        <p class="truncate font-semibold">PT Nusantara Teknologi Infrastruktur Mandiri — Kontrak Pemeliharaan Tahunan Q4 2026</p>
+        <p class="tabular-nums text-sm mt-1">Rp 1.250.980.000</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let activeScreen = 'SCR-02';
+      let activeState = 'ideal';
+      const screenSelect = document.getElementById('wf-screen');
+      function render() {
+        document.querySelectorAll('[data-screen]').forEach((el) => {
+          const cur = el.getAttribute('data-screen') === activeScreen;
+          el.classList.toggle('is-active', cur);
+          if (cur) {
+            el.querySelectorAll('[data-state]').forEach((st) => {
+              st.classList.toggle('is-active', st.getAttribute('data-state') === activeState);
+            });
+          }
+        });
+        document.querySelectorAll('[data-pick-state]').forEach((btn) => {
+          const on = btn.getAttribute('data-pick-state') === activeState;
+          btn.style.background = on ? 'var(--accent)' : 'transparent';
+          btn.style.color = on ? 'var(--accent-fg)' : 'var(--text-primary)';
+        });
+        if (screenSelect) screenSelect.value = activeScreen;
+      }
+      screenSelect?.addEventListener('change', (e) => { activeScreen = e.target.value; render(); });
+      document.querySelectorAll('[data-pick-state]').forEach((btn) => {
+        btn.addEventListener('click', () => { activeState = btn.getAttribute('data-pick-state'); render(); });
+      });
+      document.querySelectorAll('[data-nav-to]').forEach((btn) => {
+        btn.addEventListener('click', () => { activeScreen = btn.getAttribute('data-nav-to'); render(); });
+      });
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('screen')) activeScreen = params.get('screen');
+      if (params.get('state')) activeState = params.get('state');
+      if (params.get('audit') === '1') {
+        const bar = document.querySelector('[data-workbench-bar]');
+        if (bar) bar.style.display = 'none';
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -3,69 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Prototype — {{PROJECT_TITLE}}</title>
+  <title>High-Fidelity Prototype — {{PROJECT_TITLE}}</title>
   <link rel="stylesheet" href="./tokens.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #FAFAFA;
-      --surface: #FFFFFF;
-      --border: #E4E4E7;
-      --text-primary: #09090B;
-      --text-muted: #52525B;
-      --accent: #0F766E;
-      --accent-fg: #FFFFFF;
-      --success: #15803D;
-      --warning: #B45309;
-      --danger: #B91C1C;
-      --radius-outer: 16px;
-      --radius-inner: 8px;
-    }
-    [data-theme="dark"] {
-      --bg: #09090B;
-      --surface: #121215;
-      --border: #27272A;
-      --text-primary: #FAFAFA;
-      --text-muted: #A1A1AA;
-      --accent: #14B8A6;
-      --accent-fg: #042F2E;
-      --success: #22C55E;
-      --warning: #F59E0B;
-      --danger: #EF4444;
-    }
-    body {
-      background: var(--bg);
-      color: var(--text-primary);
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    [data-screen] { display: none; }
-    [data-screen].is-active { display: block; }
-    [data-state] { display: none; }
-    [data-state].is-active { display: block; }
+    [data-screen], [data-state] { display: none; }
+    [data-screen].is-active, [data-state].is-active { display: block; }
     #viewport-shell.is-mobile {
       max-width: 375px;
       margin: 16px auto;
       border: 1px solid var(--border);
       border-radius: 24px;
       overflow-x: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      box-shadow: var(--shadow-popover);
     }
   </style>
 </head>
 <body class="min-h-[100dvh] antialiased">
-  <!-- Collapsible Workbench Control Bar (auto-hidden when ?audit=1) -->
+  <!-- Collapsible Workbench Bar (auto-hidden when ?audit=1) -->
   <header data-workbench-bar class="sticky top-0 z-50 border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2" style="background: var(--surface); border-color: var(--border);">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="font-semibold tracking-tight">Workbench</span>
+      <span class="font-semibold tracking-tight">Hi-Fi Prototype</span>
       <select id="wb-screen" aria-label="Select screen" class="rounded border px-2 py-1 min-h-[36px]" style="background: var(--bg); border-color: var(--border);">
-        <option value="SCR-01">SCR-01: Entry / Auth</option>
+        <option value="SCR-01">SCR-01: Entry / Sign In</option>
         <option value="SCR-02" selected>SCR-02: Core Workspace</option>
       </select>
       <div class="inline-flex rounded border overflow-hidden" style="border-color: var(--border);" role="group" aria-label="UI state switcher">
@@ -79,51 +39,59 @@
     <div class="flex items-center gap-2">
       <button type="button" id="wb-viewport" class="rounded border px-2.5 py-1.5" style="border-color: var(--border);">Mobile 375px</button>
       <button type="button" id="wb-theme" class="rounded border px-2.5 py-1.5" style="border-color: var(--border);">Dark Mode</button>
-      <button type="button" data-workbench-hide class="rounded border px-2.5 py-1.5" style="border-color: var(--border);" title="Hide bar (press H to restore)">Hide</button>
+      <button type="button" data-workbench-hide class="rounded border px-2.5 py-1.5" style="border-color: var(--border);" title="Hide bar (press H)">Hide</button>
     </div>
   </header>
 
   <main id="viewport-shell" class="min-h-[100dvh]">
-    <!-- Example Screen SCR-01 -->
+    <!-- SCR-01 -->
     <section data-screen="SCR-01" class="p-6 max-w-md mx-auto">
-      <div data-state="ideal">
-        <h1 class="text-xl font-semibold">Sign in to Workspace</h1>
-        <button type="button" data-nav-to="SCR-02" class="mt-4 min-h-[44px] px-4 rounded-lg font-medium" style="background: var(--accent); color: var(--accent-fg);">Continue to Workspace</button>
+      <div data-state="ideal" class="p-6 border space-y-4" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer); box-shadow: var(--shadow-card);">
+        <h1 class="font-display text-xl font-bold">Sign in to Workspace</h1>
+        <p class="text-sm" style="color: var(--text-muted);">Access your active client invoices and payment status.</p>
+        <button type="button" data-nav-to="SCR-02" class="w-full min-h-[44px] px-4 rounded-lg font-semibold text-sm" style="background: var(--accent); color: var(--accent-fg);">Continue to Workspace</button>
       </div>
-      <div data-state="empty"><p style="color: var(--text-muted);">No active session found.</p></div>
-      <div data-state="loading"><div class="h-10 rounded animate-pulse" style="background: var(--border);"></div></div>
-      <div data-state="error" role="alert" style="color: var(--danger);">Authentication failed. Check credentials and retry.</div>
-      <div data-state="overflow"><p class="truncate">Long workspace domain identifier stress-test example</p></div>
+      <div data-state="empty" class="p-6 border text-sm" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer); color: var(--text-muted);">No active session found.</div>
+      <div data-state="loading" class="p-6 border space-y-3" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+        <div class="h-6 w-1/2 rounded animate-pulse" style="background: var(--border);"></div>
+        <div class="h-11 rounded animate-pulse" style="background: var(--border);"></div>
+      </div>
+      <div data-state="error" role="alert" class="p-4 border text-sm" style="background: var(--danger-soft); border-color: var(--danger); color: var(--danger); border-radius: var(--radius-mid);">Authentication failed. Check credentials and retry.</div>
+      <div data-state="overflow" class="p-6 border text-sm" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);"><p class="truncate">operations-billing-department@nusantara-enterprise-infrastructure.co.id</p></div>
     </section>
 
-    <!-- Example Screen SCR-02 -->
+    <!-- SCR-02 -->
     <section data-screen="SCR-02" class="p-6 max-w-5xl mx-auto">
-      <div class="flex items-center justify-between gap-4 mb-6">
-        <h1 class="text-2xl font-semibold tracking-tight">Workspace Overview</h1>
-        <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg font-medium" style="background: var(--accent); color: var(--accent-fg);">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="font-display text-2xl font-bold tracking-tight">Workspace Overview</h1>
+          <p class="text-sm mt-0.5" style="color: var(--text-muted);">Track issued invoices and real-time settlement status.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg font-semibold text-sm" style="background: var(--accent); color: var(--accent-fg);">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Create Record</span>
+          <span>Create Invoice</span>
         </button>
       </div>
       <div data-state="ideal" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <article class="p-4 border rounded-2xl" style="background: var(--surface); border-color: var(--border);">
-          <p class="text-sm" style="color: var(--text-muted);">Monthly Settled</p>
-          <p class="text-2xl font-semibold tabular-nums mt-1">Rp 14.500.000</p>
+        <article class="p-5 border" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer); box-shadow: var(--shadow-card);">
+          <p class="text-xs font-medium" style="color: var(--text-muted);">Monthly Settled</p>
+          <p class="text-2xl font-bold tabular-nums mt-1">Rp 14.500.000</p>
+          <span class="inline-block mt-3 text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--success-soft); color: var(--success);">Paid</span>
         </article>
       </div>
-      <div data-state="empty" class="p-8 border rounded-2xl text-center" style="background: var(--surface); border-color: var(--border);">
-        <p class="font-medium">No records yet</p>
-        <p class="text-sm mt-1" style="color: var(--text-muted);">Create your first record to start tracking progress.</p>
+      <div data-state="empty" class="p-8 border text-center" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+        <p class="font-semibold">No invoices yet</p>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Create your first invoice to generate a shareable payment link.</p>
       </div>
       <div data-state="loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="h-28 rounded-2xl animate-pulse" style="background: var(--border);"></div>
+        <div class="h-32 animate-pulse" style="background: var(--border); border-radius: var(--radius-outer);"></div>
       </div>
-      <div data-state="error" role="alert" class="p-4 border rounded-xl" style="border-color: var(--danger); color: var(--danger);">
+      <div data-state="error" role="alert" class="p-4 border text-sm" style="background: var(--danger-soft); border-color: var(--danger); color: var(--danger); border-radius: var(--radius-mid);">
         Unable to load latest records. Check your connection and retry.
       </div>
-      <div data-state="overflow" class="p-4 border rounded-2xl" style="background: var(--surface); border-color: var(--border);">
-        <p class="truncate font-medium">PT Nusantara Teknologi Infrastruktur Mandiri — Kontrak Pemeliharaan Tahunan Q4 2026</p>
-        <p class="tabular-nums text-lg font-semibold mt-1">Rp 1.250.980.000</p>
+      <div data-state="overflow" class="p-5 border" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+        <p class="truncate font-semibold">PT Nusantara Teknologi Infrastruktur Mandiri — Kontrak Pemeliharaan Tahunan Q4 2026</p>
+        <p class="tabular-nums text-lg font-bold mt-1">Rp 1.250.980.000</p>
       </div>
     </section>
   </main>

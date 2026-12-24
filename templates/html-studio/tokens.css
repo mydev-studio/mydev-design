@@ -1,0 +1,94 @@
+/* ==========================================================================
+   MyDev Design — 3-Layer Reusable Design Tokens (Single Source of Truth)
+   Shared by: index.html, design-system.html, prototype.html, and Stage 3 code
+   ========================================================================== */
+
+:root {
+  /* Layer 1 & 2: Light Mode Surfaces & Borders */
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F4F5;
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+
+  /* Text Hierarchy (WCAG 2.1 AA >= 4.5:1 verified against --bg and --surface) */
+  --text-primary: #09090B;
+  --text-muted: #52525B;
+
+  /* Brand & Semantic Accents (WCAG 2.1 AA >= 4.5:1 verified) */
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #CCFBF1;
+  --accent-soft-fg: #115E59;
+
+  --success: #15803D;
+  --success-soft: #DCFCE7;
+  --warning: #B45309;
+  --warning-soft: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-fg: #FFFFFF;
+  --danger-soft: #FEE2E2;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry: Concentric Border-Radius (R_outer = R_inner + Padding) */
+  --radius-outer: 16px;
+  --radius-mid: 12px;
+  --radius-inner: 8px;
+  --radius-pill: 9999px;
+
+  /* Elevation (Light Mode: hairline + 2-layer subtle shadow) */
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 12px rgba(9, 9, 11, 0.04);
+  --shadow-popover: 0 4px 12px rgba(9, 9, 11, 0.08), 0 16px 32px rgba(9, 9, 11, 0.08);
+}
+
+[data-theme="dark"] {
+  /* Dark Mode: Surface Luminance Stepping + 1px Subtle Hairlines (no heavy drop shadows) */
+  --bg: #09090B;
+  --surface: #121215;
+  --surface-subtle: #18181B;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+
+  --text-primary: #FAFAFA;
+  --text-muted: #A1A1AA;
+
+  --accent: #14B8A6;
+  --accent-hover: #2DD4BF;
+  --accent-fg: #042F2E;
+  --accent-soft: #134E4A;
+  --accent-soft-fg: #99F6E4;
+
+  --success: #22C55E;
+  --success-soft: #14532D;
+  --warning: #F59E0B;
+  --warning-soft: #78350F;
+  --danger: #EF4444;
+  --danger-fg: #FFFFFF;
+  --danger-soft: #7F1D1D;
+
+  --shadow-card: none;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

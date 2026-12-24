@@ -15,9 +15,9 @@ Never jump straight into High-Fidelity before locking layout hierarchy, real dom
 ## Step 1: User-Chosen Prototyping Medium (Explicit Phase 3 Selection)
 Do NOT force one visual medium silently — honor the user's explicit Phase 3 choice while strictly honoring Visual Craft De-Conflict (`notes/00-tool-scan.md`):
 
-- **Path A — Interactive HTML Workbench (`html-prototype-workbench`):**
-  - Best for Web/SaaS/Landing rapid exploration, clickable 5-state testing, `375px` mobile preview, and near-zero translation loss to Stage 3 code.
-  - Produces `canvas/explorations/` (optional vibe A/B/C) → `canvas/wireframe.html` (Low-Fi) → `canvas/prototype.html` + `canvas/tokens.css` (Hi-Fi).
+- **Path A — HTML Design Studio (`html-prototype-workbench`):**
+  - Full Figma/FigCraft-grade documentation in `file://`-ready HTML (eliminates HTML -> FigCraft redrawing) with near-zero translation loss to Stage 3 code.
+  - Produces `canvas/index.html` (5-Page Studio Hub) + `canvas/tokens.css` (Single Source of Truth) + `canvas/design-system.html` (Reusable Mini Storybook with Copy CSS/HTML/SVG) + `canvas/wireframe.html` (Low-Fi 5-state) + `canvas/prototype.html` (Hi-Fi clickable screens) + optional `canvas/explorations/vibe-*.html`.
   - Visual craft still delegates to `figcraft-studio` (`ui-ux-pro-max`, `design-taste-frontend`, `ui-optical-polish`) when installed, or `references/anti-slop-reference.md` when standalone.
 - **Path B — FigCraft MCP Canvas (`figcraft-studio`):**
   - Best for mobile native multi-screen boards, client visual presentations, app launcher icons/brand logos (`figcraft-icon-craft`, `figcraft-remove-bg`), or manual canvas editing.

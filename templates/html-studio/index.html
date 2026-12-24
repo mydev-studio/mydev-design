@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Design Studio — {{PROJECT_TITLE}}</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .studio-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100dvh;
+    }
+    .studio-shell.sidebar-hidden {
+      grid-template-columns: 1fr;
+    }
+    .studio-shell.sidebar-hidden aside {
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .studio-shell { grid-template-columns: 1fr; }
+      .studio-shell aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    .nav-page-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      color: var(--text-muted);
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .nav-page-btn:hover { background: var(--surface-subtle); color: var(--text-primary); }
+    .nav-page-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent-soft-fg);
+      font-weight: 600;
+    }
+    .frame-stage {
+      width: 100%;
+      height: calc(100dvh - 53px);
+      border: 0;
+      background: var(--bg);
+      transition: max-width 180ms ease;
+    }
+    .frame-stage.is-mobile {
+      max-width: 375px;
+      height: 812px;
+      margin: 20px auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      box-shadow: var(--shadow-popover);
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] antialiased">
+  <div id="studio-shell" class="studio-shell">
+    <!-- Left Sidebar: Figma / FigCraft Style Pages Navigation -->
+    <aside class="border-r flex flex-col justify-between p-4" style="background: var(--surface); border-color: var(--border);">
+      <div>
+        <div class="pb-4 mb-4 border-b" style="border-color: var(--border);">
+          <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--accent);">MyDev Design Studio</p>
+          <h1 class="font-display text-base font-bold mt-1 tracking-tight">{{PROJECT_TITLE}}</h1>
+          <p class="text-xs mt-1" style="color: var(--text-muted);">HTML-First · Single Source of Truth</p>
+        </div>
+
+        <p class="text-[11px] font-semibold uppercase tracking-wider px-2 mb-2" style="color: var(--text-muted);">Pages</p>
+        <nav class="space-y-1" aria-label="Studio pages">
+          <button type="button" class="nav-page-btn is-active" data-page="overview">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>1. Overview &amp; Flows</span>
+            </span>
+          </button>
+          <button type="button" class="nav-page-btn" data-page="explorations">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+              <span>2. Explorations</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--surface-subtle); color: var(--text-muted);">Opt</span>
+          </button>
+          <button type="button" class="nav-page-btn" data-page="wireframe">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+              <span>3. Wireframes (Low-Fi)</span>
+            </span>
+          </button>
+          <button type="button" class="nav-page-btn" data-page="design-system">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>4. Design System</span>
+            </span>
+          </button>
+          <button type="button" class="nav-page-btn" data-page="prototype">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>5. High-Fidelity</span>
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold" style="background: var(--accent); color: var(--accent-fg);">Live</span>
+          </button>
+        </nav>
+
+        <div class="mt-6 pt-4 border-t" style="border-color: var(--border);">
+          <p class="text-[11px] font-semibold uppercase tracking-wider px-2 mb-2" style="color: var(--text-muted);">Direct Files</p>
+          <ul class="space-y-1 text-xs px-2" style="color: var(--text-muted);">
+            <li><a href="./tokens.css" target="_blank" class="hover:underline">tokens.css</a></li>
+            <li><a href="./design-system.html" target="_blank" class="hover:underline">design-system.html</a></li>
+            <li><a href="./wireframe.html" target="_blank" class="hover:underline">wireframe.html</a></li>
+            <li><a href="./prototype.html" target="_blank" class="hover:underline">prototype.html</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t text-[11px]" style="border-color: var(--border); color: var(--text-muted);">
+        Press <kbd class="px-1.5 py-0.5 rounded border font-mono-num" style="border-color: var(--border);">H</kbd> to toggle sidebar
+      </div>
+    </aside>
+
+    <!-- Main Studio Stage -->
+    <div class="flex flex-col min-w-0">
+      <header class="h-[53px] px-4 border-b flex items-center justify-between gap-3" style="background: var(--surface); border-color: var(--border);">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="toggle-sidebar" class="min-h-[36px] px-2.5 rounded-lg border text-xs font-medium" style="border-color: var(--border);" title="Toggle Sidebar (H)">Pages</button>
+          <span id="stage-title" class="text-sm font-semibold truncate">1. Overview &amp; Flows</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="toggle-viewport" class="min-h-[36px] px-3 rounded-lg border text-xs font-medium hidden" style="border-color: var(--border);">Mobile 375px</button>
+          <button type="button" id="toggle-theme" class="min-h-[36px] px-3 rounded-lg border text-xs font-medium" style="border-color: var(--border);">Dark Mode</button>
+          <a id="open-standalone" href="./prototype.html" target="_blank" class="min-h-[36px] px-3 rounded-lg border text-xs font-medium hidden inline-flex items-center" style="border-color: var(--border);">Open Standalone</a>
+        </div>
+      </header>
+
+      <!-- Page 1: Built-in Overview & Screen Map -->
+      <main id="panel-overview" class="p-6 md:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <section class="p-6 border" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer); box-shadow: var(--shadow-card);">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Aesthetic Read</p>
+          <h2 class="font-display text-2xl font-bold mt-1 tracking-tight">{{PROJECT_TITLE}} — Visual Blueprint</h2>
+          <p class="text-sm mt-2 max-w-2xl" style="color: var(--text-muted);">
+            Single-source HTML Design Studio replacing static canvas redrawing. Inspect tokens and reusable components in <strong>Design System</strong>, verify structure in <strong>Wireframes</strong>, and test clickable 5-state screens in <strong>High-Fidelity</strong>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+            <div class="p-3 border" style="background: var(--bg); border-color: var(--border); border-radius: var(--radius-inner);">
+              <p class="text-xs" style="color: var(--text-muted);">DESIGN_VARIANCE</p>
+              <p class="text-lg font-bold tabular-nums mt-0.5">5 / 10</p>
+            </div>
+            <div class="p-3 border" style="background: var(--bg); border-color: var(--border); border-radius: var(--radius-inner);">
+              <p class="text-xs" style="color: var(--text-muted);">MOTION_INTENSITY</p>
+              <p class="text-lg font-bold tabular-nums mt-0.5">4 / 10</p>
+            </div>
+            <div class="p-3 border" style="background: var(--bg); border-color: var(--border); border-radius: var(--radius-inner);">
+              <p class="text-xs" style="color: var(--text-muted);">VISUAL_DENSITY</p>
+              <p class="text-lg font-bold tabular-nums mt-0.5">6 / 10</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-semibold">Screen Map (from Stage 1 USER_FLOWS.md)</h3>
+            <button type="button" data-jump-page="design-system" class="text-xs font-semibold" style="color: var(--accent);">Inspect Design System &rarr;</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="p-4 border flex flex-col justify-between" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+              <div>
+                <span class="text-[11px] font-mono-num px-2 py-0.5 rounded" style="background: var(--surface-subtle); color: var(--text-muted);">SCR-01</span>
+                <h4 class="font-semibold text-sm mt-2">Entry / Sign In</h4>
+                <p class="text-xs mt-1" style="color: var(--text-muted);">Conceptual route: /login</p>
+              </div>
+              <div class="flex gap-2 mt-4">
+                <button type="button" data-jump-page="wireframe" data-jump-screen="SCR-01" class="text-xs px-2.5 py-1.5 rounded border font-medium" style="border-color: var(--border);">Low-Fi</button>
+                <button type="button" data-jump-page="prototype" data-jump-screen="SCR-01" class="text-xs px-2.5 py-1.5 rounded font-medium" style="background: var(--accent); color: var(--accent-fg);">Hi-Fi</button>
+              </div>
+            </article>
+            <article class="p-4 border flex flex-col justify-between" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+              <div>
+                <span class="text-[11px] font-mono-num px-2 py-0.5 rounded" style="background: var(--surface-subtle); color: var(--text-muted);">SCR-02</span>
+                <h4 class="font-semibold text-sm mt-2">Core Workspace</h4>
+                <p class="text-xs mt-1" style="color: var(--text-muted);">Conceptual route: /dashboard</p>
+              </div>
+              <div class="flex gap-2 mt-4">
+                <button type="button" data-jump-page="wireframe" data-jump-screen="SCR-02" class="text-xs px-2.5 py-1.5 rounded border font-medium" style="border-color: var(--border);">Low-Fi</button>
+                <button type="button" data-jump-page="prototype" data-jump-screen="SCR-02" class="text-xs px-2.5 py-1.5 rounded font-medium" style="background: var(--accent); color: var(--accent-fg);">Hi-Fi</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Page 2: Explorations Panel (links/preview to explorations/vibe-*.html) -->
+      <section id="panel-explorations" class="hidden p-6 md:p-8 max-w-5xl w-full mx-auto space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-xl font-bold">Vibe Explorations</h2>
+            <p class="text-sm mt-1" style="color: var(--text-muted);">Compare alternative visual directions created during Phase 3 brainstorming.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="p-5 border" style="background: var(--surface); border-color: var(--accent); border-radius: var(--radius-outer);">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">Vibe A — Primary Direction</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--accent-soft); color: var(--accent-soft-fg);">SELECTED</span>
+            </div>
+            <p class="text-xs mt-2" style="color: var(--text-muted);">Clean operational hierarchy with crisp hairlines and tabular numbers.</p>
+            <a href="./explorations/vibe-a.html" target="_blank" class="inline-block mt-4 text-xs font-semibold" style="color: var(--accent);">Open explorations/vibe-a.html &rarr;</a>
+          </article>
+          <article class="p-5 border" style="background: var(--surface); border-color: var(--border); border-radius: var(--radius-outer);">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">Vibe B — Alternative Direction</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full" style="background: var(--surface-subtle); color: var(--text-muted);">Archived</span>
+            </div>
+            <p class="text-xs mt-2" style="color: var(--text-muted);">Alternative contrast/typography exploration retained for decision history.</p>
+            <a href="./explorations/vibe-b.html" target="_blank" class="inline-block mt-4 text-xs font-semibold" style="color: var(--accent);">Open explorations/vibe-b.html &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pages 3, 4, 5: Embedded Iframe Stage (100% file:// compatible) -->
+      <div id="panel-iframe-wrap" class="hidden flex-1 overflow-auto" style="background: var(--bg);">
+        <iframe id="studio-frame" class="frame-stage" title="Studio page preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PAGES = {
+        overview: { title: '1. Overview & Flows', file: null, responsive: false },
+        explorations: { title: '2. Explorations (Vibe Brainstorming)', file: null, responsive: false },
+        wireframe: { title: '3. Wireframes (Low-Fi 5-State)', file: './wireframe.html', responsive: true },
+        'design-system': { title: '4. Design System (Tokens & Reusable Kit)', file: './design-system.html', responsive: false },
+        prototype: { title: '5. High-Fidelity Interactive Prototype', file: './prototype.html', responsive: true }
+      };
+
+      let currentPage = 'overview';
+      let currentScreen = '';
+      let currentTheme = 'light';
+      let isMobile = false;
+
+      const shell = document.getElementById('studio-shell');
+      const stageTitle = document.getElementById('stage-title');
+      const panelOverview = document.getElementById('panel-overview');
+      const panelExplorations = document.getElementById('panel-explorations');
+      const panelIframeWrap = document.getElementById('panel-iframe-wrap');
+      const frame = document.getElementById('studio-frame');
+      const btnViewport = document.getElementById('toggle-viewport');
+      const btnTheme = document.getElementById('toggle-theme');
+      const linkStandalone = document.getElementById('open-standalone');
+
+      function loadPage(pageKey, screenId) {
+        const cfg = PAGES[pageKey] || PAGES.overview;
+        currentPage = pageKey;
+        currentScreen = screenId || '';
+        stageTitle.textContent = cfg.title;
+
+        document.querySelectorAll('.nav-page-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-page') === pageKey);
+        });
+
+        panelOverview.classList.toggle('hidden', pageKey !== 'overview');
+        panelExplorations.classList.toggle('hidden', pageKey !== 'explorations');
+        panelIframeWrap.classList.toggle('hidden', !cfg.file);
+        btnViewport.classList.toggle('hidden', !cfg.responsive);
+        linkStandalone.classList.toggle('hidden', !cfg.file);
+
+        if (cfg.file) {
+          const qs = new URLSearchParams();
+          qs.set('theme', currentTheme);
+          if (currentScreen) qs.set('screen', currentScreen);
+          const target = `${cfg.file}?${qs.toString()}`;
+          frame.src = target;
+          linkStandalone.href = cfg.file;
+          if (!cfg.responsive) {
+            isMobile = false;
+            frame.classList.remove('is-mobile');
+            btnViewport.textContent = 'Mobile 375px';
+          }
+        }
+      }
+
+      document.querySelectorAll('.nav-page-btn').forEach((btn) => {
+        btn.addEventListener('click', () => loadPage(btn.getAttribute('data-page'), ''));
+      });
+      document.querySelectorAll('[data-jump-page]').forEach((btn) => {
+        btn.addEventListener('click', () => loadPage(btn.getAttribute('data-jump-page'), btn.getAttribute('data-jump-screen') || ''));
+      });
+      document.getElementById('toggle-sidebar').addEventListener('click', () => {
+        shell.classList.toggle('sidebar-hidden');
+      });
+      btnViewport.addEventListener('click', () => {
+        isMobile = !isMobile;
+        frame.classList.toggle('is-mobile', isMobile);
+        btnViewport.textContent = isMobile ? 'Desktop 100%' : 'Mobile 375px';
+      });
+      btnTheme.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        btnTheme.textContent = currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        if (PAGES[currentPage]?.file) loadPage(currentPage, currentScreen);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'h' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          shell.classList.toggle('sidebar-hidden');
+        }
+      });
+
+      loadPage('overview', '');
+    })();
+  </script>
+</body>
+</html>

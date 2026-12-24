@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System — {{PROJECT_TITLE}}</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .ds-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-outer);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+    .copy-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .copy-chip:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: var(--radius-inner);
+      min-height: 44px;
+      padding: 0 16px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-inner);
+      min-height: 44px;
+      padding: 0 16px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-inner);
+      min-height: 44px;
+      padding: 0 14px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--danger-fg);
+      border-radius: var(--radius-inner);
+      min-height: 44px;
+      padding: 0 16px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] antialiased">
+  <div class="max-w-5xl mx-auto p-6 md:p-8 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--border);">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Reusable Design System</p>
+        <h1 class="font-display text-2xl font-bold tracking-tight mt-0.5">{{PROJECT_TITLE}} — Tokens &amp; Component Kit</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="ds-theme" class="copy-chip min-h-[36px]">Toggle Dark</button>
+        <button type="button" data-copy-text="@import './tokens.css';" class="copy-chip min-h-[36px]">Copy tokens.css import</button>
+      </div>
+    </header>
+
+    <!-- 1. Color Tokens & WCAG Contrast -->
+    <section class="ds-section space-y-4" data-ds-section="colors">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-semibold">1. Color Tokens (3-Layer Semantic)</h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Click any swatch to copy its CSS variable for Stage 3 implementation.</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full font-semibold" style="background: var(--success-soft); color: var(--success);">WCAG 2.1 AA Verified</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" data-copy-text="var(--bg)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+          <div class="h-12 rounded-lg border mb-2" style="background: var(--bg); border-color: var(--border);"></div>
+          <p class="text-xs font-semibold font-mono-num">--bg</p>
+          <p class="text-[11px]" style="color: var(--text-muted);">Canvas background</p>
+        </button>
+        <button type="button" data-copy-text="var(--surface)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+          <div class="h-12 rounded-lg border mb-2" style="background: var(--surface); border-color: var(--border);"></div>
+          <p class="text-xs font-semibold font-mono-num">--surface</p>
+          <p class="text-[11px]" style="color: var(--text-muted);">Elevated card / panel</p>
+        </button>
+        <button type="button" data-copy-text="var(--accent)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+          <div class="h-12 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--accent); color: var(--accent-fg);">AA Pass</div>
+          <p class="text-xs font-semibold font-mono-num">--accent</p>
+          <p class="text-[11px]" style="color: var(--text-muted);">Primary action</p>
+        </button>
+        <button type="button" data-copy-text="var(--danger)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+          <div class="h-12 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--danger); color: var(--danger-fg);">AA Pass</div>
+          <p class="text-xs font-semibold font-mono-num">--danger</p>
+          <p class="text-[11px]" style="color: var(--text-muted);">Destructive / error</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Typography & Concentric Geometry -->
+    <section class="ds-section grid grid-cols-1 md:grid-cols-2 gap-6" data-ds-section="typography">
+      <div class="space-y-3">
+        <h2 class="font-display text-lg font-semibold">2. Typography Scale</h2>
+        <div class="space-y-2 border-t pt-3" style="border-color: var(--border);">
+          <p class="font-display text-2xl font-bold tracking-tight">Heading H1 — Clear Domain Headline</p>
+          <p class="font-display text-lg font-semibold">Heading H2 — Section Title</p>
+          <p class="text-sm">Body UI (14px) — Crisp readable operational copy for daily workflows.</p>
+          <p class="text-xs" style="color: var(--text-muted);">Muted Caption (12px) — Secondary metadata &amp; helper notes.</p>
+          <p class="text-lg font-semibold tabular-nums font-mono-num">Rp 14.500.000 · 99.94%</p>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <h2 class="font-display text-lg font-semibold">3. Concentric Radius &amp; Elevation</h2>
+        <p class="text-xs" style="color: var(--text-muted);">Rule: R_outer (16px) = R_inner (8px) + Padding (8px).</p>
+        <div class="p-2 border" style="border-radius: var(--radius-outer); border-color: var(--border-strong); background: var(--surface-subtle);">
+          <div class="p-4 border text-xs font-medium" style="border-radius: var(--radius-inner); border-color: var(--border); background: var(--surface);">
+            Outer 16px &rarr; Padding 8px &rarr; Inner 8px (zero optical pinch)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Reusable Component Kit: Buttons, Inputs, Badges -->
+    <section class="ds-section space-y-6" data-ds-section="components">
+      <h2 class="font-display text-lg font-semibold">4. Reusable Component Kit</h2>
+
+      <!-- Buttons -->
+      <div class="space-y-2" data-ds-component="buttons">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Buttons (Min Touch Target 44px)</h3>
+          <button type="button" data-copy-target="snippet-buttons" class="copy-chip">Copy HTML</button>
+        </div>
+        <div id="snippet-buttons" class="flex flex-wrap items-center gap-3 p-4 rounded-xl border" style="background: var(--bg); border-color: var(--border);">
+          <button type="button" class="btn-primary inline-flex items-center gap-2">Create Invoice</button>
+          <button type="button" class="btn-secondary">Export CSV</button>
+          <button type="button" class="btn-ghost">Cancel</button>
+          <button type="button" class="btn-danger">Delete Draft</button>
+          <button type="button" class="btn-primary opacity-50 cursor-not-allowed" disabled>Saving...</button>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="space-y-2" data-ds-component="inputs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Form Inputs (Default &amp; Inline Error)</h3>
+          <button type="button" data-copy-target="snippet-inputs" class="copy-chip">Copy HTML</button>
+        </div>
+        <div id="snippet-inputs" class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl border" style="background: var(--bg); border-color: var(--border);">
+          <div>
+            <label for="ds-email" class="block text-xs font-medium mb-1">Client Email</label>
+            <input id="ds-email" type="email" value="finance@nusantara.id" class="w-full min-h-[44px] px-3 rounded-lg border text-sm" style="background: var(--surface); border-color: var(--border-strong);" />
+          </div>
+          <div>
+            <label for="ds-amount" class="block text-xs font-medium mb-1">Amount (Error State)</label>
+            <input id="ds-amount" type="text" value="-50000" aria-invalid="true" class="w-full min-h-[44px] px-3 rounded-lg border text-sm tabular-nums" style="background: var(--surface); border-color: var(--danger);" />
+            <p class="text-xs mt-1" style="color: var(--danger);">Amount must be greater than Rp 0 (BR-01).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain Status Badges -->
+      <div class="space-y-2" data-ds-component="badges">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Domain Status Badges (Aligned to DOMAIN.md)</h3>
+          <button type="button" data-copy-target="snippet-badges" class="copy-chip">Copy HTML</button>
+        </div>
+        <div id="snippet-badges" class="flex flex-wrap items-center gap-2 p-4 rounded-xl border" style="background: var(--bg); border-color: var(--border);">
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--surface-subtle); color: var(--text-muted);">Draft</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--warning-soft); color: var(--warning);">Pending</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--success-soft); color: var(--success);">Paid</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--danger-soft); color: var(--danger);">Failed</span>
+        </div>
+      </div>
+
+      <!-- Feedback Patterns: Empty / Skeleton / Error -->
+      <div class="space-y-2" data-ds-component="feedback">
+        <h3 class="text-sm font-semibold">5-State Feedback Patterns (Empty, Skeleton, Error)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl border text-center" style="background: var(--bg); border-color: var(--border);">
+            <p class="text-xs font-semibold">Empty State</p>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">No records yet. Start with one action.</p>
+          </div>
+          <div class="p-4 rounded-xl border space-y-2" style="background: var(--bg); border-color: var(--border);">
+            <div class="h-3 w-2/3 rounded animate-pulse" style="background: var(--border);"></div>
+            <div class="h-6 w-1/2 rounded animate-pulse" style="background: var(--border);"></div>
+          </div>
+          <div class="p-4 rounded-xl border text-xs" role="alert" style="background: var(--danger-soft); border-color: var(--danger); color: var(--danger);">
+            <strong>Sync Failed:</strong> Connection timed out. Retry safely without data loss.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 24px Vector Icon Gallery (Zero Emoji Rule) -->
+    <section class="ds-section space-y-3" data-ds-section="icons">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-semibold">5. 24px Vector Icon Gallery</h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Inline SVG only (zero UI emojis). Click an icon to copy its SVG markup.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+        <button type="button" data-copy-svg class="p-3 rounded-xl border flex flex-col items-center gap-2 text-xs" style="background: var(--bg); border-color: var(--border);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Plus</span>
+        </button>
+        <button type="button" data-copy-svg class="p-3 rounded-xl border flex flex-col items-center gap-2 text-xs" style="background: var(--bg); border-color: var(--border);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Check</span>
+        </button>
+        <button type="button" data-copy-svg class="p-3 rounded-xl border flex flex-col items-center gap-2 text-xs" style="background: var(--bg); border-color: var(--border);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span>Alert</span>
+        </button>
+        <button type="button" data-copy-svg class="p-3 rounded-xl border flex flex-col items-center gap-2 text-xs" style="background: var(--bg); border-color: var(--border);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span>Invoice</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 px-3 py-2 rounded-lg text-xs font-semibold hidden" style="background: var(--text-primary); color: var(--bg);">Copied to clipboard</div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('copy-toast');
+      let timer;
+      function notify(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.add('hidden'), 1400);
+      }
+      function copyStr(val, label) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(val).then(() => notify(`Copied ${label}`)).catch(() => notify(label));
+        } else {
+          notify(label);
+        }
+      }
+      document.querySelectorAll('[data-copy-text]').forEach((el) => {
+        el.addEventListener('click', () => copyStr(el.getAttribute('data-copy-text'), el.getAttribute('data-copy-text')));
+      });
+      document.querySelectorAll('[data-copy-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = document.getElementById(el.getAttribute('data-copy-target'));
+          if (target) copyStr(target.innerHTML.trim(), 'HTML snippet');
+        });
+      });
+      document.querySelectorAll('[data-copy-svg]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const svg = el.querySelector('svg');
+          if (svg) copyStr(svg.outerHTML, 'SVG icon');
+        });
+      });
+      document.getElementById('ds-theme').addEventListener('click', (e) => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        e.target.textContent = next === 'dark' ? 'Toggle Light' : 'Toggle Dark';
+      });
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('theme')) document.documentElement.setAttribute('data-theme', params.get('theme'));
+    })();
+  </script>
+</body>
+</html>

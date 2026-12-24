@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from audit_html_prototype import audit_html_prototype, contrast_ratio
+from audit_html_prototype import audit_html_prototype, audit_html_studio, contrast_ratio
 from detect_design_tools import detect_design_environment, format_markdown
 from validate_design import validate_design_dir
 
@@ -288,14 +288,51 @@ T-01
 
 
 class TestAuditHtmlPrototype(unittest.TestCase):
-    def test_starter_workbench_template_passes_layer1_audit(self) -> None:
-        template_path = Path(__file__).resolve().parent.parent / "templates" / "prototype-workbench.template.html"
-        res = audit_html_prototype(template_path)
+    def test_starter_html_studio_passes_full_studio_audit(self) -> None:
+        studio_dir = Path(__file__).resolve().parent.parent / "templates" / "html-studio"
+        res = audit_html_studio(studio_dir)
         self.assertEqual(res["status"], "PASS", res["errors"])
+        self.assertEqual(res["warnings"], [])
+        self.assertEqual(res["metrics"]["studio_files_present"], 5)
+        self.assertEqual(len(res["metrics"]["ds_sections_found"]), 4)
+        self.assertGreaterEqual(res["metrics"]["ds_svg_icons_count"], 4)
         self.assertEqual(res["metrics"]["screens_found"], 2)
         self.assertEqual(len(res["metrics"]["states_found"]), 5)
         self.assertEqual(res["metrics"]["contrast_pairs_failed"], 0)
-        self.assertGreaterEqual(res["metrics"]["contrast_pairs_checked"], 8)
+        self.assertGreaterEqual(res["metrics"]["contrast_pairs_checked"], 10)
+
+    def test_html_studio_missing_design_system_fails(self) -> None:
+        studio_src = Path(__file__).resolve().parent.parent / "templates" / "html-studio"
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp)
+            for fname in ("index.html", "tokens.css", "wireframe.html", "prototype.html"):
+                (dst / fname).write_text((studio_src / fname).read_text(encoding="utf-8"), encoding="utf-8")
+            res = audit_html_studio(dst)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("design-system.html" in e for e in res["errors"]))
+
+    def test_validate_design_enforces_html_studio_files_when_declared(self) -> None:
+        studio_src = Path(__file__).resolve().parent.parent / "templates" / "html-studio"
+        with tempfile.TemporaryDirectory() as tmp:
+            design_dir = Path(tmp)
+            _write_valid_design(design_dir)
+            ds = (design_dir / "DESIGN_SYSTEM.md").read_text(encoding="utf-8")
+            (design_dir / "DESIGN_SYSTEM.md").write_text(
+                ds + "\n- **Canvas / Prototype Backend Used:** `HTML Design Studio`\n",
+                encoding="utf-8",
+            )
+            # Missing canvas/ -> must FAIL
+            res_missing = validate_design_dir(design_dir)
+            self.assertEqual(res_missing["status"], "FAIL")
+            self.assertTrue(any("canvas/" in e for e in res_missing["errors"]))
+
+            # Populate full 5-file Studio -> must PASS
+            canvas_dir = design_dir / "canvas"
+            canvas_dir.mkdir()
+            for fname in ("index.html", "tokens.css", "design-system.html", "wireframe.html", "prototype.html"):
+                (canvas_dir / fname).write_text((studio_src / fname).read_text(encoding="utf-8"), encoding="utf-8")
+            res_ok = validate_design_dir(design_dir)
+            self.assertEqual(res_ok["status"], "PASS", res_ok["errors"])
 
     def test_wcag_contrast_math_catches_low_contrast_tokens(self) -> None:
         self.assertAlmostEqual(contrast_ratio("#000000", "#FFFFFF") or 0.0, 21.0, places=1)

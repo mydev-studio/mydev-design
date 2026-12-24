@@ -263,19 +263,156 @@ def audit_html_prototype(
     }
 
 
+REQUIRED_STUDIO_FILES = (
+    "index.html",
+    "tokens.css",
+    "design-system.html",
+    "wireframe.html",
+    "prototype.html",
+)
+REQUIRED_DS_SECTIONS = ("colors", "typography", "components", "icons")
+
+
+def audit_html_studio(
+    studio_dir: Path,
+    *,
+    user_flows_path: Path | None = None,
+) -> dict[str, Any]:
+    """Audit a complete Modular HTML Design Studio directory (canvas/)."""
+    studio_dir = studio_dir.resolve()
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not studio_dir.is_dir():
+        return {
+            "status": "FAIL",
+            "mode": "studio",
+            "studio_dir": str(studio_dir),
+            "errors": [f"HTML Studio directory does not exist: {studio_dir}"],
+            "warnings": [],
+            "contrast_checks": [],
+            "metrics": {},
+        }
+
+    present_files: list[str] = []
+    for fname in REQUIRED_STUDIO_FILES:
+        fpath = studio_dir / fname
+        if not fpath.is_file():
+            errors.append(f"Missing required HTML Studio file: {fname}")
+        elif not fpath.read_text(encoding="utf-8", errors="replace").strip():
+            errors.append(f"HTML Studio file is empty: {fname}")
+        else:
+            present_files.append(fname)
+
+    # Audit index.html studio hub wiring
+    index_path = studio_dir / "index.html"
+    if index_path.is_file():
+        idx_text = index_path.read_text(encoding="utf-8", errors="replace")
+        for ref in ("tokens.css", "design-system.html", "wireframe.html", "prototype.html"):
+            if ref not in idx_text:
+                errors.append(f"index.html: missing link/reference to {ref}")
+
+    # Audit design-system.html reusable kit
+    ds_sections_found: list[str] = []
+    ds_svg_count = 0
+    ds_path = studio_dir / "design-system.html"
+    if ds_path.is_file():
+        ds_text = ds_path.read_text(encoding="utf-8", errors="replace")
+        ds_lower = ds_text.lower()
+        if "tokens.css" not in ds_lower:
+            errors.append("design-system.html: must link shared ./tokens.css")
+        ds_parser = _PrototypeHTMLParser()
+        ds_parser.feed(ds_text)
+        ds_parser.close()
+        ds_svg_count = ds_parser.svg_count
+        if ds_svg_count == 0:
+            errors.append("design-system.html: missing inline <svg> vector icons in Icon Gallery")
+        if any(H_SCREEN_RE.search(tok) for tok in ds_parser.class_tokens):
+            errors.append("design-system.html: banned Tailwind class 'h-screen' detected")
+        ds_visible = "\n".join(ds_parser.visible_texts)
+        for pattern, label in SLOP_TEXT_PATTERNS:
+            if pattern.search(ds_visible):
+                errors.append(f"design-system.html: visible text contains {label}")
+
+        for sec in REQUIRED_DS_SECTIONS:
+            if f'data-ds-section="{sec}"' in ds_lower or sec in ds_lower:
+                ds_sections_found.append(sec)
+            else:
+                errors.append(f"design-system.html: missing reusable Design System section '{sec}'")
+
+        if "data-copy" not in ds_lower:
+            warnings.append("design-system.html: consider adding Copy CSS Var / Copy HTML / Copy SVG buttons for Stage 3 reuse")
+
+    # Audit prototype.html + tokens.css (+ USER_FLOWS.md parity)
+    proto_res: dict[str, Any] = {
+        "errors": [],
+        "warnings": [],
+        "contrast_checks": [],
+        "metrics": {},
+    }
+    proto_path = studio_dir / "prototype.html"
+    tokens_path = studio_dir / "tokens.css"
+    if proto_path.is_file():
+        proto_res = audit_html_prototype(
+            proto_path,
+            tokens_path=tokens_path if tokens_path.is_file() else None,
+            user_flows_path=user_flows_path,
+        )
+        errors.extend(f"prototype.html: {e}" for e in proto_res["errors"])
+        warnings.extend(f"prototype.html: {w}" for w in proto_res["warnings"])
+
+    pm = proto_res.get("metrics", {})
+    metrics = {
+        "studio_files_present": len(present_files),
+        "studio_files_required": len(REQUIRED_STUDIO_FILES),
+        "ds_sections_found": ds_sections_found,
+        "ds_svg_icons_count": ds_svg_count,
+        "screens_found": pm.get("screens_found", 0),
+        "screens_expected": pm.get("screens_expected", 0),
+        "states_found": pm.get("states_found", []),
+        "contrast_pairs_checked": pm.get("contrast_pairs_checked", 0),
+        "contrast_pairs_failed": pm.get("contrast_pairs_failed", 0),
+    }
+
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "mode": "studio",
+        "studio_dir": str(studio_dir),
+        "errors": errors,
+        "warnings": warnings,
+        "contrast_checks": proto_res.get("contrast_checks", []),
+        "metrics": metrics,
+    }
+
+
 def format_markdown(result: dict[str, Any]) -> str:
     m = result.get("metrics", {})
-    lines = [
-        f"STATUS: {result['status']} ({result['html_path']})",
-        (
-            f"METRICS: screens={m.get('screens_found', 0)}"
-            + (f"/{m['screens_expected']}" if m.get("screens_expected") else "")
-            + f" | states={len(m.get('states_found', []))}/5"
-            + f" | svgs={m.get('svg_icons_count', 0)}"
-            + f" | contrast_checked={m.get('contrast_pairs_checked', 0)}"
-            + f" (failed={m.get('contrast_pairs_failed', 0)})"
-        ),
-    ]
+    if result.get("mode") == "studio":
+        lines = [
+            f"STATUS: {result['status']} (HTML Studio: {result['studio_dir']})",
+            (
+                f"METRICS: studio_files={m.get('studio_files_present', 0)}/{m.get('studio_files_required', 5)}"
+                + f" | ds_sections={len(m.get('ds_sections_found', []))}/4"
+                + f" | ds_svgs={m.get('ds_svg_icons_count', 0)}"
+                + f" | screens={m.get('screens_found', 0)}"
+                + (f"/{m['screens_expected']}" if m.get("screens_expected") else "")
+                + f" | states={len(m.get('states_found', []))}/5"
+                + f" | contrast_checked={m.get('contrast_pairs_checked', 0)}"
+                + f" (failed={m.get('contrast_pairs_failed', 0)})"
+            ),
+        ]
+    else:
+        lines = [
+            f"STATUS: {result['status']} ({result['html_path']})",
+            (
+                f"METRICS: screens={m.get('screens_found', 0)}"
+                + (f"/{m['screens_expected']}" if m.get("screens_expected") else "")
+                + f" | states={len(m.get('states_found', []))}/5"
+                + f" | svgs={m.get('svg_icons_count', 0)}"
+                + f" | contrast_checked={m.get('contrast_pairs_checked', 0)}"
+                + f" (failed={m.get('contrast_pairs_failed', 0)})"
+            ),
+        ]
     if result["errors"]:
         lines.append("ERRORS:")
         for e in result["errors"]:
@@ -288,18 +425,25 @@ def format_markdown(result: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Layer 1 deterministic static & WCAG auditor for HTML prototypes.")
-    parser.add_argument("html_file", help="Path to canvas/prototype.html (or wireframe.html)")
-    parser.add_argument("--tokens", default=None, help="Optional path to canvas/tokens.css")
+    parser = argparse.ArgumentParser(
+        description="Layer 1 deterministic static & WCAG auditor for HTML Design Studio (canvas/) or single prototype.html."
+    )
+    parser.add_argument("target", help="Path to HTML Studio directory (canvas/) OR single prototype.html")
+    parser.add_argument("--tokens", default=None, help="Optional path to canvas/tokens.css (single-file mode)")
     parser.add_argument("--user-flows", default=None, help="Optional path to Stage 1 USER_FLOWS.md for SCR-xx parity")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown", help="Output format")
     args = parser.parse_args(argv)
 
-    res = audit_html_prototype(
-        Path(args.html_file),
-        tokens_path=Path(args.tokens) if args.tokens else None,
-        user_flows_path=Path(args.user_flows) if args.user_flows else None,
-    )
+    target_path = Path(args.target)
+    uf_path = Path(args.user_flows) if args.user_flows else None
+    if target_path.is_dir():
+        res = audit_html_studio(target_path, user_flows_path=uf_path)
+    else:
+        res = audit_html_prototype(
+            target_path,
+            tokens_path=Path(args.tokens) if args.tokens else None,
+            user_flows_path=uf_path,
+        )
 
     if args.format == "json":
         print(json.dumps(res, indent=2))

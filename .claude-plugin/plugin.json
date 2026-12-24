@@ -1,7 +1,7 @@
 {
   "name": "mydev-design",
-  "description": "Stage 2 of MyDev Studio (v2.1): Phase-Gated Interactive Architecture (STRIDE + ADR), Production SQL/API Contracts, De-Conflicted Anti-AI-Slop UI with explicit Interactive HTML Workbench (plus 2-layer token-saving WCAG/375px audit) vs FigCraft MCP Canvas choice, Maker-Checker Design Audit, and Atomic TASKS.md.",
-  "version": "2.1.0",
+  "description": "Stage 2 of MyDev Studio (v2.2): Phase-Gated Interactive Architecture (STRIDE + ADR), Production SQL/API Contracts, De-Conflicted Anti-AI-Slop UI with explicit 5-Page HTML Design Studio (index.html + tokens.css + design-system.html + wireframe.html + prototype.html + 2-layer WCAG/375px audit) vs FigCraft MCP Canvas choice, Maker-Checker Design Audit, and Atomic TASKS.md.",
+  "version": "2.2.0",
   "author": {
     "name": "MyDev Studio",
     "url": "https://github.com/mydev-studio"
