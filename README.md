@@ -1,10 +1,19 @@
-# MyDev Design (`mydev-design` v2.0)
+# MyDev Design (`mydev-design` v2.1)
 
 > **Part of [MyDev Studio](https://github.com/mydev-studio)** — Modular AI Agent Plugins for Solo Software Developers.
 
 `mydev-design` adalah plugin **Tahap 2 (Phase-Gated Interactive Architecture, STRIDE Threat Modeling, Production SQL & API Contracts, De-Conflicted Anti-AI-Slop UI, Wireframe → High-Fidelity, Maker–Checker Design Audit, & Atomic `TASKS.md`)** untuk **Antigravity** dan **Claude Code** (`plugin.json` + `.claude-plugin/plugin.json`).
 
 ---
+
+## Yang Baru di `v2.1.0`
+
+- **Pilihan Bebas Medium Prototyping UI di Fase 3 (HTML Workbench vs FigCraft Canvas vs Hybrid):**
+  - **Interactive HTML Workbench (`html-prototype-workbench`):** `canvas/explorations/` (opsional 2–3 mini varian vibe) → `canvas/wireframe.html` (Low-Fi) → `canvas/prototype.html` + `canvas/tokens.css` (Hi-Fi mandiri `file://`-ready dengan switcher Screen `SCR-xx`, 5-State, Light/Dark, dan Mobile `375px`).
+  - **FigCraft MCP Canvas (`figcraft-studio`):** tetap tersedia penuh untuk papan kanvas multi-screen, presentasi klien, mobile native, atau aset App Icon/Logo (`figcraft-icon-craft`, `remove-bg`), maupun **Hybrid**.
+- **Audit HTML 2-Lapis Hemat Token & Presisi:**
+  - **Lapis 1 (`scripts/audit_html_prototype.py` — ~150 token, 0.1 dtk, stdlib):** hitung matematika kontras **WCAG 2.1 AA** asli pada `:root` & `[data-theme="dark"]`, cek parity `SCR-xx` terhadap `USER_FLOWS.md`, kelengkapan 5-State, dan detector Anti-Slop (`h-screen`, emoji UI, Lorem Ipsum).
+  - **Lapis 2 (`scripts/check_html_geometry.mjs` — ~200 token JSON, opsional Playwright):** cek `getBoundingClientRect()` horizontal overflow di Desktop (`1440px`) & Mobile (`375px`), text clipping, touch target `< 44px`, console errors, dan simpan screenshot lokal tanpa dump DOM ke LLM.
 
 ## Yang Baru di `v2.0.0`
 
@@ -24,15 +33,16 @@
 
 ## Struktur Komponen
 
-### 1. 8 Skills Modular (`skills/`)
+### 1. 9 Skills Modular (`skills/`)
 1. **`design-orchestrator`** *(Entry Point Utama)* — Menjalankan 6 fase interaktif dengan *Pre-Phase Interview* & *Phase Lock Gate* di setiap fase.
 2. **`pragmatic-arch-adr`** — Arsitektur Modular Monolith, C4 Lite + Trust Boundaries, `ADR-01..`, dan **STRIDE Threat Model (`TM-01..TM-06`)**.
 3. **`schema-designer`** — ERD Mermaid, composite indexing, connection pooling, migrasi Expand-safe, & RLS (*delegasi ke `supabase-postgres-best-practices` jika ada*).
 4. **`api-contract-first`** — Kontrak REST/tRPC/CLI (`C-01..`), error envelope standar, cursor pagination, validasi Zod/Pydantic, & webhook idempotency.
-5. **`anti-slop-design-system`** — Creative Direction Interview + `DESIGN_SYSTEM.md` (*delegasi ke `figcraft-studio`/`impeccable` jika ada; fallback `references/anti-slop-reference.md` jika standalone*).
-6. **`wireframe-to-hifi`** — Alur 2 langkah *Low-Fi 5-State Wireframe → User Confirmation → High-Fidelity* (FigCraft MCP / Stitch / Excalidraw / Markdown).
-7. **`design-audit-improve`** — *(Bisa dipakai mandiri untuk redesign)* Audit 100-Point Rubric (*delegasi ke `ui-critic-audit` jika `figcraft-studio` ada*) + Maker–Checker loop perbaikan.
-8. **`writing-plans`** — Granularity Interview + DAG Preview → `TASKS.md` (`T-01..`) & `HANDOFF.md` untuk `mydev-build`.
+5. **`anti-slop-design-system`** — Creative Direction & Medium Interview + `DESIGN_SYSTEM.md` (*delegasi ke `figcraft-studio`/`impeccable` jika ada; fallback `references/anti-slop-reference.md` jika standalone*).
+6. **`html-prototype-workbench`** *(NEW in v2.1)* — Interactive HTML prototyping (`explorations/` → `wireframe.html` → `prototype.html` + `tokens.css`) dengan Screen/5-State/Theme/375px switcher & 2-layer deterministic audit.
+7. **`wireframe-to-hifi`** — Alur 2 langkah *Low-Fi 5-State Wireframe → User Confirmation → High-Fidelity* (HTML Workbench / FigCraft MCP / Hybrid / Stitch / Excalidraw / Markdown).
+8. **`design-audit-improve`** — *(Bisa dipakai mandiri untuk redesign)* Audit 2-Lapis hemat token (HTML) + 100-Point Rubric (*delegasi ke `ui-critic-audit` jika `figcraft-studio` ada*) + Maker–Checker loop perbaikan.
+9. **`writing-plans`** — Granularity Interview + DAG Preview → `TASKS.md` (`T-01..`) & `HANDOFF.md` untuk `mydev-build`.
 
 ### 2. 4 Subagents Spesialis (`agents/`)
 - **`complexity-critic`** — Red-team anti-overengineering, SQL/API hygiene, & STRIDE gate.
@@ -46,11 +56,12 @@
 
 ```text
 <project-root>/docs/02-design/<slug>/
+├── 00-INDEX.md                # Start Here: peta urutan baca (1 -> 6) + link klik langsung
 ├── notes/
 │   ├── 00-tool-scan.md        # Termasuk tabel active_skill_resolution (de-conflict)
 │   ├── 01-complexity-audit.md
 │   └── 02-design-audit.md
-├── canvas/                    # Opsional: design.figcraft, screenshots, wireframes
+├── canvas/                    # Opsional: HTML workbench (explorations/, wireframe.html, prototype.html, tokens.css, screenshots/) dan/atau design.figcraft
 ├── ARCH.md
 ├── DATA_MODEL.md
 ├── CONTRACTS.md

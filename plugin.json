@@ -1,8 +1,8 @@
 {
   "name": "mydev-design",
   "displayName": "MyDev Design",
-  "version": "2.0.0",
-  "description": "Stage 2 of MyDev Studio (v2.0): Phase-Gated Interactive Design with Mandatory User Interviews before every lock — Pragmatic Monolith + STRIDE Threat Modeling, Production SQL/Postgres Schema & API Contracts, De-Conflicted Anti-AI-Slop UI (auto-delegates to figcraft-studio / external specialist skills when installed, standalone fallback otherwise), Maker-Checker Design Audit, and Agent-Optimized Atomic TASKS.md.",
+  "version": "2.1.0",
+  "description": "Stage 2 of MyDev Studio (v2.1): Phase-Gated Interactive Design with Mandatory User Interviews before every lock — Pragmatic Monolith + STRIDE Threat Modeling, Production SQL/Postgres Schema & API Contracts, De-Conflicted Anti-AI-Slop UI with explicit user choice between Interactive HTML Workbench (explorations -> wireframe.html -> prototype.html + tokens.css + 2-Layer token-saving WCAG/375px audit) and FigCraft MCP Canvas (or Hybrid), Maker-Checker Design Audit, and Agent-Optimized Atomic TASKS.md.",
   "author": {
     "name": "MyDev Studio",
     "url": "https://github.com/mydev-studio"
@@ -13,8 +13,9 @@
     "url": "https://github.com/mydev-studio/mydev-design.git"
   },
   "suggestedPrompts": [
-    "Lanjutkan dari docs/01-plan/<slug>/ dengan wawancara & konfirmasi per fase (Arsitektur/STRIDE -> DB/API -> Anti-Slop UI/Wireframe -> Atomic TASKS.md) dan simpan di docs/02-design/<slug>/",
-    "Buat wireframe 5-state lalu upgrade ke High-Fidelity (otomatis delegasi ke figcraft-studio jika terpasang, atau standalone anti-slop) dengan Maker-Checker design audit >= 85/100",
-    "Audit dan perbaiki desain eksisting (screenshot / file .figcraft / komponen UI) terhadap rubrik Anti-AI-Slop & Usability 100 poin"
+    "Lanjutkan dari docs/01-plan/<slug>/ dengan wawancara & konfirmasi per fase (Arsitektur/STRIDE -> DB/API -> Anti-Slop UI HTML/FigCraft -> Atomic TASKS.md) dan simpan di docs/02-design/<slug>/",
+    "Eksplorasi UI lewat Interactive HTML Workbench (opsional 2-3 vibe -> wireframe.html -> prototype.html + tokens.css) dan audit otomatis WCAG AA & 375px hemat token",
+    "Buat wireframe 5-state lalu upgrade ke High-Fidelity di FigCraft MCP Canvas (atau Hybrid HTML + FigCraft) dengan Maker-Checker design audit >= 85/100",
+    "Audit dan perbaiki desain eksisting (prototype.html / screenshot / file .figcraft / komponen UI) terhadap rubrik Anti-AI-Slop & Usability 100 poin"
   ]
 }

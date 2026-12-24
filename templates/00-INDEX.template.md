@@ -24,7 +24,7 @@
 ---
 
 ## Visual Assets & Audit Notes (Optional)
-- `canvas/` — `.figcraft` file, Low-Fi/Hi-Fi wireframes, and rendered screenshots (if UI project).
+- `canvas/` — Interactive HTML (`explorations/`, `wireframe.html`, `prototype.html`, `tokens.css`, `screenshots/`) and/or `.figcraft` file (if UI project).
 - [`notes/00-tool-scan.md`](./notes/00-tool-scan.md) — Detected plugins & active skill de-conflict table.
 - [`notes/01-complexity-audit.md`](./notes/01-complexity-audit.md) — `complexity-critic` red-team audit of Arch/Schema/Contracts.
 - [`notes/02-design-audit.md`](./notes/02-design-audit.md) — `design-auditor` 100-Point Visual/UX rubric log.

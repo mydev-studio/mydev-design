@@ -23,7 +23,10 @@ NEVER pick colors, fonts, or layouts silently. Ask the user 3–4 crisp question
 1. **Aesthetic Direction & Vibe:** Present 2–3 curated options fitting the persona/domain (e.g., *Clean Editorial Light*, *Industrial Precision Dark*, *Neo-Swiss Operational*, *Warm Tactile Consumer*, or a reference product the user admires).
 2. **Theme Mode & Color Direction:** Light only, Dark only, or Light + Dark? Does the user have an existing brand accent hex, or should we propose 2–3 WCAG-AA-verified accent palettes?
 3. **Typography & 3 Design Dials (`1–10`):** Confirm target `VISUAL_DENSITY` (spacious vs compact), `DESIGN_VARIANCE` (structured utility vs expressive layout), and `MOTION_INTENSITY`.
-4. **Screen Flow & Visual Backend:** Confirm the exact list of Golden Path screens and visual output mode (`FigCraft MCP` / `Stitch MCP` / `Excalidraw MCP` / `Markdown 5-State`).
+4. **Screen Flow, Optional Vibe Exploration & Prototyping Medium:**
+   - Confirm screens from `USER_FLOWS.md` (`SCR-01..`).
+   - Offer optional **Vibe Exploration**: *"Want 2–3 quick single-screen HTML previews (`vibe-a/b/c.html`) to compare visually first, or lock 1 direction directly?"*
+   - Let the user explicitly pick their prototyping medium (no forced default): **Interactive HTML Prototype** (`prototype.html` + `tokens.css`), **FigCraft MCP Canvas** (`design.figcraft`), **Hybrid (HTML screens + FigCraft icons/logos/board)**, or **Stitch / Excalidraw / Markdown 5-State**.
 
 ---
 

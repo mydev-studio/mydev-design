@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from audit_html_prototype import audit_html_prototype, contrast_ratio
 from detect_design_tools import detect_design_environment, format_markdown
 from validate_design import validate_design_dir
 
@@ -284,6 +285,87 @@ T-01
             self.assertTrue(any("john doe" in e.lower() for e in res["errors"]))
             self.assertTrue(any("h-screen" in e.lower() for e in res["errors"]))
             self.assertTrue(any("emoji" in e.lower() for e in res["errors"]))
+
+
+class TestAuditHtmlPrototype(unittest.TestCase):
+    def test_starter_workbench_template_passes_layer1_audit(self) -> None:
+        template_path = Path(__file__).resolve().parent.parent / "templates" / "prototype-workbench.template.html"
+        res = audit_html_prototype(template_path)
+        self.assertEqual(res["status"], "PASS", res["errors"])
+        self.assertEqual(res["metrics"]["screens_found"], 2)
+        self.assertEqual(len(res["metrics"]["states_found"]), 5)
+        self.assertEqual(res["metrics"]["contrast_pairs_failed"], 0)
+        self.assertGreaterEqual(res["metrics"]["contrast_pairs_checked"], 8)
+
+    def test_wcag_contrast_math_catches_low_contrast_tokens(self) -> None:
+        self.assertAlmostEqual(contrast_ratio("#000000", "#FFFFFF") or 0.0, 21.0, places=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "tokens.css").write_text(
+                ":root { --bg: #FFFFFF; --surface: #FFFFFF; --text-primary: #CCCCCC; --text-muted: #DDDDDD; --accent: #A7F3D0; --accent-fg: #FFFFFF; }\n",
+                encoding="utf-8",
+            )
+            html_file = base / "prototype.html"
+            html_file.write_text(
+                """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+                <body class="min-h-[100dvh]"><section data-screen="SCR-01">
+                <div data-state="ideal">Ideal</div><div data-state="empty">Empty</div>
+                <div data-state="loading">Load</div><div data-state="error">Err</div>
+                <div data-state="overflow">Over</div></section></body></html>""",
+                encoding="utf-8",
+            )
+            res = audit_html_prototype(html_file, tokens_path=base / "tokens.css")
+            self.assertEqual(res["status"], "FAIL")
+            self.assertGreaterEqual(res["metrics"]["contrast_pairs_failed"], 3)
+            self.assertTrue(any("WCAG AA contrast fail" in e for e in res["errors"]))
+
+    def test_missing_user_flows_screen_and_5state_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            uf = base / "USER_FLOWS.md"
+            uf.write_text("| `SCR-01` | Login |\n| `SCR-02` | Dashboard |\n| `SCR-03` | Create |\n", encoding="utf-8")
+            html_file = base / "prototype.html"
+            html_file.write_text(
+                """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <style>:root{--bg:#FFFFFF;--text-primary:#111111;}</style></head>
+                <body><section data-screen="SCR-01"><div data-state="ideal">Hi</div></section></body></html>""",
+                encoding="utf-8",
+            )
+            res = audit_html_prototype(html_file, user_flows_path=uf)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("SCR-02" in e and "SCR-03" in e for e in res["errors"]))
+            self.assertTrue(any("overflow" in e for e in res["errors"]))
+
+    def test_html_slop_detector_catches_h_screen_emoji_and_lorem(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            html_file = base / "prototype.html"
+            html_file.write_text(
+                """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <style>:root{--bg:#FFFFFF;--text-primary:#111111;}</style></head>
+                <body class="h-screen"><section data-screen="SCR-01">
+                <div data-state="ideal">🚀 Lorem ipsum — Supercharge your app!</div>
+                <div data-state="empty">E</div><div data-state="loading">L</div>
+                <div data-state="error">R</div><div data-state="overflow">O</div>
+                </section></body></html>""",
+                encoding="utf-8",
+            )
+            res = audit_html_prototype(html_file)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("h-screen" in e for e in res["errors"]))
+            self.assertTrue(any("emoji" in e.lower() for e in res["errors"]))
+            self.assertTrue(any("Lorem ipsum" in e for e in res["errors"]))
+
+    def test_detect_design_tools_exposes_html_workbench_and_existing_prototype(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
+            ws, home = Path(tmp_ws), Path(tmp_home)
+            proto = ws / "docs" / "02-design" / "demo" / "canvas" / "prototype.html"
+            proto.parent.mkdir(parents=True)
+            proto.write_text("<html></html>", encoding="utf-8")
+
+            res = detect_design_environment(ws, home_dir=home)
+            self.assertIn("html-workbench", res["available_prototyping_mediums"])
+            self.assertEqual(res["existing_html_prototypes"], ["docs/02-design/demo/canvas/prototype.html"])
 
 
 if __name__ == "__main__":

@@ -4,9 +4,10 @@
 - **UI Mode:** `<Web App | Mobile App | Hybrid | N/A (Headless/CLI)>`
 - **Phase 3 Creative Direction Confirmed:** `YES`
 - **UI Skill Authority Used:** `<DELEGATED: figcraft-studio | DELEGATED: impeccable | STANDALONE: mydev-design>`
-- **Canvas Backend Used:** `<FigCraft MCP (figcraft-studio) | Stitch MCP | Excalidraw MCP | Markdown Spec>`
-- **Canvas Asset Path:** `<e.g., docs/02-design/<slug>/canvas/design.figcraft | None>`
+- **Canvas / Prototype Backend Used:** `<Interactive HTML Workbench | FigCraft MCP (figcraft-studio) | Hybrid (HTML + FigCraft) | Stitch MCP | Excalidraw MCP | Markdown Spec>`
+- **Canvas Asset Path:** `<e.g., docs/02-design/<slug>/canvas/prototype.html + tokens.css | canvas/design.figcraft | None>`
 - **Low-Fi Wireframe Gate Confirmed:** `YES | N/A (Headless)`
+- **Deterministic HTML Audit (L1/L2):** `<PASS (WCAG AA + 375px) | N/A (Non-HTML)>`
 - **Design Auditor Score:** `<e.g., 91/100 (PASS) | N/A (Headless)>`
 
 ---

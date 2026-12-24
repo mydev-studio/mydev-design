@@ -2,7 +2,7 @@
 
 - **Slug:** `<slug>`
 - **Architecture Style:** `<Modular Monolith | CLI | Brownfield Extension>`
-- **UI Design Mode:** `<FigCraft Hi-Fi | Stitch | Markdown 5-State | Headless>`
+- **UI Design Mode:** `<Interactive HTML Workbench | FigCraft Hi-Fi | Hybrid (HTML + FigCraft) | Stitch | Markdown 5-State | Headless>`
 - **Quality Gate (`validate_design.py`):** `PASS`
 
 ---

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Prototype — {{PROJECT_TITLE}}</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --border: #E4E4E7;
+      --text-primary: #09090B;
+      --text-muted: #52525B;
+      --accent: #0F766E;
+      --accent-fg: #FFFFFF;
+      --success: #15803D;
+      --warning: #B45309;
+      --danger: #B91C1C;
+      --radius-outer: 16px;
+      --radius-inner: 8px;
+    }
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --surface: #121215;
+      --border: #27272A;
+      --text-primary: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --accent: #14B8A6;
+      --accent-fg: #042F2E;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    [data-screen] { display: none; }
+    [data-screen].is-active { display: block; }
+    [data-state] { display: none; }
+    [data-state].is-active { display: block; }
+    #viewport-shell.is-mobile {
+      max-width: 375px;
+      margin: 16px auto;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow-x: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] antialiased">
+  <!-- Collapsible Workbench Control Bar (auto-hidden when ?audit=1) -->
+  <header data-workbench-bar class="sticky top-0 z-50 border-b px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2" style="background: var(--surface); border-color: var(--border);">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-semibold tracking-tight">Workbench</span>
+      <select id="wb-screen" aria-label="Select screen" class="rounded border px-2 py-1 min-h-[36px]" style="background: var(--bg); border-color: var(--border);">
+        <option value="SCR-01">SCR-01: Entry / Auth</option>
+        <option value="SCR-02" selected>SCR-02: Core Workspace</option>
+      </select>
+      <div class="inline-flex rounded border overflow-hidden" style="border-color: var(--border);" role="group" aria-label="UI state switcher">
+        <button type="button" data-pick-state="ideal" class="px-2.5 py-1.5 font-medium">Ideal</button>
+        <button type="button" data-pick-state="empty" class="px-2.5 py-1.5 font-medium">Empty</button>
+        <button type="button" data-pick-state="loading" class="px-2.5 py-1.5 font-medium">Loading</button>
+        <button type="button" data-pick-state="error" class="px-2.5 py-1.5 font-medium">Error</button>
+        <button type="button" data-pick-state="overflow" class="px-2.5 py-1.5 font-medium">Overflow</button>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" id="wb-viewport" class="rounded border px-2.5 py-1.5" style="border-color: var(--border);">Mobile 375px</button>
+      <button type="button" id="wb-theme" class="rounded border px-2.5 py-1.5" style="border-color: var(--border);">Dark Mode</button>
+      <button type="button" data-workbench-hide class="rounded border px-2.5 py-1.5" style="border-color: var(--border);" title="Hide bar (press H to restore)">Hide</button>
+    </div>
+  </header>
+
+  <main id="viewport-shell" class="min-h-[100dvh]">
+    <!-- Example Screen SCR-01 -->
+    <section data-screen="SCR-01" class="p-6 max-w-md mx-auto">
+      <div data-state="ideal">
+        <h1 class="text-xl font-semibold">Sign in to Workspace</h1>
+        <button type="button" data-nav-to="SCR-02" class="mt-4 min-h-[44px] px-4 rounded-lg font-medium" style="background: var(--accent); color: var(--accent-fg);">Continue to Workspace</button>
+      </div>
+      <div data-state="empty"><p style="color: var(--text-muted);">No active session found.</p></div>
+      <div data-state="loading"><div class="h-10 rounded animate-pulse" style="background: var(--border);"></div></div>
+      <div data-state="error" role="alert" style="color: var(--danger);">Authentication failed. Check credentials and retry.</div>
+      <div data-state="overflow"><p class="truncate">Long workspace domain identifier stress-test example</p></div>
+    </section>
+
+    <!-- Example Screen SCR-02 -->
+    <section data-screen="SCR-02" class="p-6 max-w-5xl mx-auto">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight">Workspace Overview</h1>
+        <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg font-medium" style="background: var(--accent); color: var(--accent-fg);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Create Record</span>
+        </button>
+      </div>
+      <div data-state="ideal" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="p-4 border rounded-2xl" style="background: var(--surface); border-color: var(--border);">
+          <p class="text-sm" style="color: var(--text-muted);">Monthly Settled</p>
+          <p class="text-2xl font-semibold tabular-nums mt-1">Rp 14.500.000</p>
+        </article>
+      </div>
+      <div data-state="empty" class="p-8 border rounded-2xl text-center" style="background: var(--surface); border-color: var(--border);">
+        <p class="font-medium">No records yet</p>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Create your first record to start tracking progress.</p>
+      </div>
+      <div data-state="loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="h-28 rounded-2xl animate-pulse" style="background: var(--border);"></div>
+      </div>
+      <div data-state="error" role="alert" class="p-4 border rounded-xl" style="border-color: var(--danger); color: var(--danger);">
+        Unable to load latest records. Check your connection and retry.
+      </div>
+      <div data-state="overflow" class="p-4 border rounded-2xl" style="background: var(--surface); border-color: var(--border);">
+        <p class="truncate font-medium">PT Nusantara Teknologi Infrastruktur Mandiri — Kontrak Pemeliharaan Tahunan Q4 2026</p>
+        <p class="tabular-nums text-lg font-semibold mt-1">Rp 1.250.980.000</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let activeScreen = 'SCR-02';
+      let activeState = 'ideal';
+      const bar = document.querySelector('[data-workbench-bar]');
+      const screenSelect = document.getElementById('wb-screen');
+      const shell = document.getElementById('viewport-shell');
+
+      function render() {
+        document.querySelectorAll('[data-screen]').forEach((el) => {
+          const isCur = el.getAttribute('data-screen') === activeScreen;
+          el.classList.toggle('is-active', isCur);
+          if (isCur) {
+            el.querySelectorAll('[data-state]').forEach((st) => {
+              st.classList.toggle('is-active', st.getAttribute('data-state') === activeState);
+            });
+          }
+        });
+        document.querySelectorAll('[data-pick-state]').forEach((btn) => {
+          const on = btn.getAttribute('data-pick-state') === activeState;
+          btn.style.background = on ? 'var(--accent)' : 'transparent';
+          btn.style.color = on ? 'var(--accent-fg)' : 'var(--text-primary)';
+        });
+        if (screenSelect) screenSelect.value = activeScreen;
+      }
+
+      screenSelect?.addEventListener('change', (e) => { activeScreen = e.target.value; render(); });
+      document.querySelectorAll('[data-pick-state]').forEach((btn) => {
+        btn.addEventListener('click', () => { activeState = btn.getAttribute('data-pick-state'); render(); });
+      });
+      document.querySelectorAll('[data-nav-to]').forEach((btn) => {
+        btn.addEventListener('click', () => { activeScreen = btn.getAttribute('data-nav-to'); render(); });
+      });
+      document.getElementById('wb-viewport')?.addEventListener('click', (e) => {
+        const mob = shell.classList.toggle('is-mobile');
+        e.target.textContent = mob ? 'Desktop 100%' : 'Mobile 375px';
+      });
+      document.getElementById('wb-theme')?.addEventListener('click', (e) => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', cur);
+        e.target.textContent = cur === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+      document.querySelector('[data-workbench-hide]')?.addEventListener('click', () => {
+        bar.style.display = 'none';
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'h' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          bar.style.display = bar.style.display === 'none' ? '' : 'none';
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('screen')) activeScreen = params.get('screen');
+      if (params.get('state')) activeState = params.get('state');
+      if (params.get('theme')) document.documentElement.setAttribute('data-theme', params.get('theme'));
+      if (params.get('audit') === '1' && bar) bar.style.display = 'none';
+      render();
+    })();
+  </script>
+</body>
+</html>

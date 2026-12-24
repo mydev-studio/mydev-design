@@ -19,9 +19,23 @@ Usable inside Phase 3 of `design-orchestrator` AND **standalone** to audit and i
 - **If Standalone:** Execute the built-in 100-Point Anti-Slop & Usability Rubric below.
 
 ## Supported Audit Inputs
-- Stage 2 `docs/02-design/<slug>/DESIGN_SYSTEM.md` + `canvas/` screenshots
+- Stage 2 `docs/02-design/<slug>/DESIGN_SYSTEM.md` + `canvas/prototype.html` & `canvas/tokens.css`
 - Existing `.figcraft` canvas (`open_file` + `inspect_document` + `screenshot`)
 - Existing UI screenshots (`read_file`) or existing frontend source code
+
+## Token-Saving 2-Layer Pre-Audit (Mandatory for HTML Prototypes)
+Before spending LLM vision tokens on screenshots or reading hundreds of lines of HTML:
+1. **Layer 1 (`scripts/audit_html_prototype.py` — ~150 tokens, 0.1s, stdlib only):**
+   ```bash
+   python <plugin-dir>/scripts/audit_html_prototype.py <html-path> --tokens <tokens-css> --user-flows <user-flows-md>
+   ```
+   Verifies exact WCAG 2.1 AA contrast math on `:root` & `[data-theme="dark"]`, `SCR-xx` parity, 5-State coverage, `h-screen` ban, raw UI emojis, placeholders/clichés, and viewport meta.
+2. **Layer 2 (`scripts/check_html_geometry.mjs` — ~200 tokens JSON, ~2s, optional when Playwright available):**
+   ```bash
+   node <plugin-dir>/scripts/check_html_geometry.mjs <html-path> --screenshots-dir <screenshots-dir>
+   ```
+   Measures rendered Desktop (`1440x900`) & Mobile (`375x812`) `getBoundingClientRect()` horizontal overflow, text clipping, `< 44px` mobile touch targets, and console errors; saves `desktop.png` & `mobile-375.png` locally without dumping DOM trees into context.
+3. Only inspect saved PNGs for aesthetic visual critique AFTER Layer 1 & Layer 2 report `0` defects.
 
 ---
 

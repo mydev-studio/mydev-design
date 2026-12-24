@@ -247,8 +247,17 @@ def detect_design_environment(workspace: Path, home_dir: Path | None = None) -> 
             "load_mydev_fallback": True,
         }
 
-    # 4. Existing .figcraft canvas files & DB/UI stack indicators
+    # 4. Existing .figcraft canvases, HTML prototypes & DB/UI stack indicators
     figcraft_files = _find_figcraft_files(root, max_depth=3)
+    html_prototypes: list[str] = []
+    if design_root.is_dir():
+        for proto in sorted(design_root.glob("*/canvas/prototype.html")):
+            html_prototypes.append(proto.relative_to(root).as_posix())
+    prototyping_mediums = (
+        ["html-workbench", "figcraft-mcp", "hybrid", "markdown"]
+        if figcraft_studio_path is not None
+        else ["html-workbench", "markdown"]
+    )
     db_tools = [{"path": rel, "tool": label} for rel, label in DB_INDICATORS if (root / rel).exists()]
     ui_tools = [{"path": rel, "tool": label} for rel, label in UI_INDICATORS if (root / rel).exists()]
 
@@ -272,7 +281,9 @@ def detect_design_environment(workspace: Path, home_dir: Path | None = None) -> 
             "ui_canvas_hifi": ui_canvas_res,
             "ui_audit": ui_audit_res,
         },
+        "available_prototyping_mediums": prototyping_mediums,
         "existing_figcraft_canvases": figcraft_files,
+        "existing_html_prototypes": html_prototypes,
         "detected_db_tools": db_tools,
         "detected_ui_tools": ui_tools,
         "recommended_ui_mode": recommended_ui_mode,
@@ -304,8 +315,16 @@ def format_markdown(data: dict[str, Any]) -> str:
         + (", ".join(f"`{p}`" for p in data["upstream_stage1_plans"]) or "None")
     )
     lines.append(
+        "- **Available Prototyping Mediums (User Choice in Phase 3):** "
+        + ", ".join(f"`{m}`" for m in data["available_prototyping_mediums"])
+    )
+    lines.append(
         "- **Existing `.figcraft` Canvases:** "
         + (", ".join(f"`{c}`" for c in data["existing_figcraft_canvases"]) or "None")
+    )
+    lines.append(
+        "- **Existing HTML Prototypes:** "
+        + (", ".join(f"`{h}`" for h in data["existing_html_prototypes"]) or "None")
     )
     lines.append(
         "- **Detected DB Tools:** "
