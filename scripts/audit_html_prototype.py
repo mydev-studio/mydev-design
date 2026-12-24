@@ -71,15 +71,39 @@ def contrast_ratio(hex_a: str, hex_b: str) -> float | None:
     return round((lighter + 0.05) / (darker + 0.05), 2)
 
 
+VAR_REF_RE = re.compile(r"^var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,\s*([^)]+))?\s*\)$")
+
+
+def _resolve_var(val: str, scope: dict[str, str], fallback_scope: dict[str, str], depth: int = 0) -> str:
+    if depth > 6:
+        return val
+    m = VAR_REF_RE.match(val.strip())
+    if not m:
+        return val.strip()
+    ref_name = m.group(1)
+    default_val = m.group(2)
+    if ref_name in scope:
+        return _resolve_var(scope[ref_name], scope, fallback_scope, depth + 1)
+    if ref_name in fallback_scope:
+        return _resolve_var(fallback_scope[ref_name], fallback_scope, fallback_scope, depth + 1)
+    return default_val.strip() if default_val else val.strip()
+
+
 def _extract_css_tokens(css_text: str) -> dict[str, dict[str, str]]:
-    themes: dict[str, dict[str, str]] = {"light": {}, "dark": {}}
+    raw: dict[str, dict[str, str]] = {"light": {}, "dark": {}}
     for block in ROOT_BLOCK_RE.findall(css_text):
         for var_name, val in CSS_VAR_RE.findall(block):
-            themes["light"][var_name.strip()] = val.strip()
+            raw["light"][var_name.strip()] = val.strip()
     for block in DARK_BLOCK_RE.findall(css_text):
         for var_name, val in CSS_VAR_RE.findall(block):
-            themes["dark"][var_name.strip()] = val.strip()
-    return themes
+            raw["dark"][var_name.strip()] = val.strip()
+
+    resolved: dict[str, dict[str, str]] = {"light": {}, "dark": {}}
+    for k, v in raw["light"].items():
+        resolved["light"][k] = _resolve_var(v, raw["light"], raw["light"])
+    for k, v in raw["dark"].items():
+        resolved["dark"][k] = _resolve_var(v, raw["dark"], raw["light"])
+    return resolved
 
 
 class _PrototypeHTMLParser(HTMLParser):

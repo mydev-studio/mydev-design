@@ -300,6 +300,9 @@ class TestAuditHtmlPrototype(unittest.TestCase):
         self.assertEqual(len(res["metrics"]["states_found"]), 5)
         self.assertEqual(res["metrics"]["contrast_pairs_failed"], 0)
         self.assertGreaterEqual(res["metrics"]["contrast_pairs_checked"], 10)
+        # Verify 3-layer var(--...) resolution works in both light and dark themes
+        themes_checked = {c["theme"] for c in res["contrast_checks"]}
+        self.assertEqual(themes_checked, {"light", "dark"})
 
     def test_html_studio_missing_design_system_fails(self) -> None:
         studio_src = Path(__file__).resolve().parent.parent / "templates" / "html-studio"

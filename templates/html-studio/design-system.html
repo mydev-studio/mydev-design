@@ -88,58 +88,132 @@
     </header>
 
     <!-- =================================================================== -->
-    <!-- 1. FOUNDATIONS: COLORS                                              -->
+    <!-- 1. FOUNDATIONS: 3-LAYER COLOR TOKENS & SHADE SCALES (50 -> 950)     -->
     <!-- =================================================================== -->
-    <section id="sec-colors" class="ds-section space-y-4" data-ds-section="colors">
+    <section id="sec-colors" class="ds-section space-y-6" data-ds-section="colors">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="font-display text-lg font-semibold">1. Color Tokens (Surfaces, Borders, Brand &amp; Semantic)</h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Light &amp; Dark semantic variables. Click a swatch to copy its CSS var.</p>
+          <h2 class="font-display text-lg font-semibold">1. Color System — Primitive Shades (50–950) &amp; Semantic Roles</h2>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Click any shade or semantic swatch to copy its CSS variable (<code class="font-mono-num">var(--...)</code>).</p>
         </div>
         <span class="text-xs px-2.5 py-1 rounded-full font-semibold" style="background: var(--success-soft); color: var(--success);">WCAG 2.1 AA >= 4.5:1</span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button type="button" data-copy-text="var(--bg)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg border mb-2" style="background: var(--bg); border-color: var(--border);"></div>
-          <p class="text-xs font-semibold font-mono-num">--bg</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Page canvas</p>
-        </button>
-        <button type="button" data-copy-text="var(--surface)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg border mb-2" style="background: var(--surface); border-color: var(--border);"></div>
-          <p class="text-xs font-semibold font-mono-num">--surface</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Card / panel</p>
-        </button>
-        <button type="button" data-copy-text="var(--surface-subtle)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg border mb-2" style="background: var(--surface-subtle); border-color: var(--border);"></div>
-          <p class="text-xs font-semibold font-mono-num">--surface-subtle</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Muted / row hover</p>
-        </button>
-        <button type="button" data-copy-text="var(--ring)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg mb-2 flex items-center justify-center text-[11px] font-semibold" style="background: var(--bg); outline: 2px solid var(--ring); outline-offset: -4px;">Focus Ring</div>
-          <p class="text-xs font-semibold font-mono-num">--ring</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Keyboard focus</p>
-        </button>
-        <button type="button" data-copy-text="var(--accent)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--accent); color: var(--accent-fg);">AA Pass</div>
-          <p class="text-xs font-semibold font-mono-num">--accent</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Primary CTA</p>
-        </button>
-        <button type="button" data-copy-text="var(--info)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--info-soft); color: var(--info);">Info Soft</div>
-          <p class="text-xs font-semibold font-mono-num">--info</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Informational</p>
-        </button>
-        <button type="button" data-copy-text="var(--warning)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--warning-soft); color: var(--warning);">Warning</div>
-          <p class="text-xs font-semibold font-mono-num">--warning</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Pending / caution</p>
-        </button>
-        <button type="button" data-copy-text="var(--danger)" class="text-left p-3 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
-          <div class="h-11 rounded-lg mb-2 flex items-end p-2 text-[11px] font-semibold" style="background: var(--danger); color: var(--danger-fg);">AA Pass</div>
-          <p class="text-xs font-semibold font-mono-num">--danger</p>
-          <p class="text-[11px]" style="color: var(--text-muted);">Destructive / error</p>
-        </button>
+      <!-- Layer 1A: Brand / Primary Shade Ramp (50 -> 950) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">Brand / Primary Scale (<code class="font-mono-num">--brand-50..950</code>)</span>
+          <span style="color: var(--text-muted);">Light anchor: <strong>700</strong> · Dark anchor: <strong>500</strong></span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-11 gap-1.5">
+          <button type="button" data-copy-text="var(--brand-50)" class="text-left group"><div class="h-10 rounded-lg border" style="background: var(--brand-50); border-color: var(--border);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">50</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#F0FDFA</p></button>
+          <button type="button" data-copy-text="var(--brand-100)" class="text-left group"><div class="h-10 rounded-lg border" style="background: var(--brand-100); border-color: var(--border);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">100</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#CCFBF1</p></button>
+          <button type="button" data-copy-text="var(--brand-200)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-200);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">200</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#99F6E4</p></button>
+          <button type="button" data-copy-text="var(--brand-300)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-300);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">300</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#5EEAD4</p></button>
+          <button type="button" data-copy-text="var(--brand-400)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-400);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">400</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#2DD4BF</p></button>
+          <button type="button" data-copy-text="var(--brand-500)" class="text-left group"><div class="h-10 rounded-lg ring-2 ring-offset-1 ring-teal-500/40" style="background: var(--brand-500);"></div><p class="text-[10px] font-bold font-mono-num mt-1">500 *</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#14B8A6</p></button>
+          <button type="button" data-copy-text="var(--brand-600)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-600);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">600</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#0D9488</p></button>
+          <button type="button" data-copy-text="var(--brand-700)" class="text-left group"><div class="h-10 rounded-lg ring-2 ring-offset-1 ring-teal-700/50" style="background: var(--brand-700);"></div><p class="text-[10px] font-bold font-mono-num mt-1">700 *</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#0F766E</p></button>
+          <button type="button" data-copy-text="var(--brand-800)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-800);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">800</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#115E59</p></button>
+          <button type="button" data-copy-text="var(--brand-900)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-900);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">900</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#134E4A</p></button>
+          <button type="button" data-copy-text="var(--brand-950)" class="text-left group"><div class="h-10 rounded-lg" style="background: var(--brand-950);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">950</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#042F2E</p></button>
+        </div>
+      </div>
+
+      <!-- Layer 1B: Neutral Shade Ramp (50 -> 950) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold">Neutral Scale (<code class="font-mono-num">--neutral-50..950</code>)</span>
+          <span style="color: var(--text-muted);">Surfaces, hairlines &amp; text hierarchy</span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-11 gap-1.5">
+          <button type="button" data-copy-text="var(--neutral-50)" class="text-left"><div class="h-10 rounded-lg border" style="background: var(--neutral-50); border-color: var(--border);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">50</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#FAFAFA</p></button>
+          <button type="button" data-copy-text="var(--neutral-100)" class="text-left"><div class="h-10 rounded-lg border" style="background: var(--neutral-100); border-color: var(--border);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">100</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#F4F4F5</p></button>
+          <button type="button" data-copy-text="var(--neutral-200)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-200);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">200</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#E4E4E7</p></button>
+          <button type="button" data-copy-text="var(--neutral-300)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-300);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">300</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#D4D4D8</p></button>
+          <button type="button" data-copy-text="var(--neutral-400)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-400);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">400</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#A1A1AA</p></button>
+          <button type="button" data-copy-text="var(--neutral-500)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-500);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">500</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#71717A</p></button>
+          <button type="button" data-copy-text="var(--neutral-600)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-600);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">600</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#52525B</p></button>
+          <button type="button" data-copy-text="var(--neutral-700)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-700);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">700</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#3F3F46</p></button>
+          <button type="button" data-copy-text="var(--neutral-800)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-800);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">800</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#27272A</p></button>
+          <button type="button" data-copy-text="var(--neutral-900)" class="text-left"><div class="h-10 rounded-lg" style="background: var(--neutral-900);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">900</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#18181B</p></button>
+          <button type="button" data-copy-text="var(--neutral-950)" class="text-left"><div class="h-10 rounded-lg border" style="background: var(--neutral-950); border-color: var(--border);"></div><p class="text-[10px] font-semibold font-mono-num mt-1">950</p><p class="text-[10px] font-mono-num" style="color: var(--text-muted);">#09090B</p></button>
+        </div>
+      </div>
+
+      <!-- Layer 1C: Semantic Status Shade Ramps (Info / Success / Warning / Danger) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t" style="border-color: var(--border);">
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold">Success Ramp (<code class="font-mono-num">--success-50..900</code>)</p>
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" data-copy-text="var(--success-50)" class="text-left"><div class="h-8 rounded border" style="background: var(--success-50); border-color: var(--border);"></div><p class="text-[10px] font-mono-num mt-0.5">50</p></button>
+            <button type="button" data-copy-text="var(--success-100)" class="text-left"><div class="h-8 rounded" style="background: var(--success-100);"></div><p class="text-[10px] font-mono-num mt-0.5">100</p></button>
+            <button type="button" data-copy-text="var(--success-500)" class="text-left"><div class="h-8 rounded" style="background: var(--success-500);"></div><p class="text-[10px] font-mono-num mt-0.5">500</p></button>
+            <button type="button" data-copy-text="var(--success-600)" class="text-left"><div class="h-8 rounded" style="background: var(--success-600);"></div><p class="text-[10px] font-mono-num mt-0.5">600</p></button>
+            <button type="button" data-copy-text="var(--success-700)" class="text-left"><div class="h-8 rounded" style="background: var(--success-700);"></div><p class="text-[10px] font-mono-num mt-0.5">700</p></button>
+            <button type="button" data-copy-text="var(--success-900)" class="text-left"><div class="h-8 rounded" style="background: var(--success-900);"></div><p class="text-[10px] font-mono-num mt-0.5">900</p></button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold">Warning Ramp (<code class="font-mono-num">--warning-50..900</code>)</p>
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" data-copy-text="var(--warning-50)" class="text-left"><div class="h-8 rounded border" style="background: var(--warning-50); border-color: var(--border);"></div><p class="text-[10px] font-mono-num mt-0.5">50</p></button>
+            <button type="button" data-copy-text="var(--warning-100)" class="text-left"><div class="h-8 rounded" style="background: var(--warning-100);"></div><p class="text-[10px] font-mono-num mt-0.5">100</p></button>
+            <button type="button" data-copy-text="var(--warning-500)" class="text-left"><div class="h-8 rounded" style="background: var(--warning-500);"></div><p class="text-[10px] font-mono-num mt-0.5">500</p></button>
+            <button type="button" data-copy-text="var(--warning-600)" class="text-left"><div class="h-8 rounded" style="background: var(--warning-600);"></div><p class="text-[10px] font-mono-num mt-0.5">600</p></button>
+            <button type="button" data-copy-text="var(--warning-700)" class="text-left"><div class="h-8 rounded" style="background: var(--warning-700);"></div><p class="text-[10px] font-mono-num mt-0.5">700</p></button>
+            <button type="button" data-copy-text="var(--warning-900)" class="text-left"><div class="h-8 rounded" style="background: var(--warning-900);"></div><p class="text-[10px] font-mono-num mt-0.5">900</p></button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold">Danger Ramp (<code class="font-mono-num">--danger-50..900</code>)</p>
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" data-copy-text="var(--danger-50)" class="text-left"><div class="h-8 rounded border" style="background: var(--danger-50); border-color: var(--border);"></div><p class="text-[10px] font-mono-num mt-0.5">50</p></button>
+            <button type="button" data-copy-text="var(--danger-100)" class="text-left"><div class="h-8 rounded" style="background: var(--danger-100);"></div><p class="text-[10px] font-mono-num mt-0.5">100</p></button>
+            <button type="button" data-copy-text="var(--danger-500)" class="text-left"><div class="h-8 rounded" style="background: var(--danger-500);"></div><p class="text-[10px] font-mono-num mt-0.5">500</p></button>
+            <button type="button" data-copy-text="var(--danger-600)" class="text-left"><div class="h-8 rounded" style="background: var(--danger-600);"></div><p class="text-[10px] font-mono-num mt-0.5">600</p></button>
+            <button type="button" data-copy-text="var(--danger-700)" class="text-left"><div class="h-8 rounded" style="background: var(--danger-700);"></div><p class="text-[10px] font-mono-num mt-0.5">700</p></button>
+            <button type="button" data-copy-text="var(--danger-900)" class="text-left"><div class="h-8 rounded" style="background: var(--danger-900);"></div><p class="text-[10px] font-mono-num mt-0.5">900</p></button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold">Info Ramp (<code class="font-mono-num">--info-50..900</code>)</p>
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" data-copy-text="var(--info-50)" class="text-left"><div class="h-8 rounded border" style="background: var(--info-50); border-color: var(--border);"></div><p class="text-[10px] font-mono-num mt-0.5">50</p></button>
+            <button type="button" data-copy-text="var(--info-100)" class="text-left"><div class="h-8 rounded" style="background: var(--info-100);"></div><p class="text-[10px] font-mono-num mt-0.5">100</p></button>
+            <button type="button" data-copy-text="var(--info-500)" class="text-left"><div class="h-8 rounded" style="background: var(--info-500);"></div><p class="text-[10px] font-mono-num mt-0.5">500</p></button>
+            <button type="button" data-copy-text="var(--info-600)" class="text-left"><div class="h-8 rounded" style="background: var(--info-600);"></div><p class="text-[10px] font-mono-num mt-0.5">600</p></button>
+            <button type="button" data-copy-text="var(--info-700)" class="text-left"><div class="h-8 rounded" style="background: var(--info-700);"></div><p class="text-[10px] font-mono-num mt-0.5">700</p></button>
+            <button type="button" data-copy-text="var(--info-900)" class="text-left"><div class="h-8 rounded" style="background: var(--info-900);"></div><p class="text-[10px] font-mono-num mt-0.5">900</p></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 2: Active Semantic Theme Mapping (Adapts Live to Light/Dark) -->
+      <div class="space-y-2 pt-2 border-t" style="border-color: var(--border);">
+        <p class="text-xs font-semibold">Layer 2: Active Semantic Roles (auto-switch Light / Dark)</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button type="button" data-copy-text="var(--bg)" class="text-left p-2.5 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+            <div class="h-9 rounded-lg border mb-1.5" style="background: var(--bg); border-color: var(--border);"></div>
+            <p class="text-xs font-semibold font-mono-num">--bg</p>
+            <p class="text-[10px]" style="color: var(--text-muted);">Canvas · neutral-50/950</p>
+          </button>
+          <button type="button" data-copy-text="var(--surface)" class="text-left p-2.5 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+            <div class="h-9 rounded-lg border mb-1.5" style="background: var(--surface); border-color: var(--border);"></div>
+            <p class="text-xs font-semibold font-mono-num">--surface</p>
+            <p class="text-[10px]" style="color: var(--text-muted);">Card · white / #121215</p>
+          </button>
+          <button type="button" data-copy-text="var(--accent)" class="text-left p-2.5 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+            <div class="h-9 rounded-lg mb-1.5 flex items-end p-1.5 text-[10px] font-semibold" style="background: var(--accent); color: var(--accent-fg);">AA Pass</div>
+            <p class="text-xs font-semibold font-mono-num">--accent</p>
+            <p class="text-[10px]" style="color: var(--text-muted);">CTA · brand-700/500</p>
+          </button>
+          <button type="button" data-copy-text="var(--ring)" class="text-left p-2.5 border rounded-xl" style="border-color: var(--border); background: var(--surface);">
+            <div class="h-9 rounded-lg mb-1.5 flex items-center justify-center text-[10px] font-semibold" style="background: var(--bg); outline: 2px solid var(--ring); outline-offset: -4px;">Focus</div>
+            <p class="text-xs font-semibold font-mono-num">--ring</p>
+            <p class="text-[10px]" style="color: var(--text-muted);">A11y · brand-700/400</p>
+          </button>
+        </div>
       </div>
     </section>
 
