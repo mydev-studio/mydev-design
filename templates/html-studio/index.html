@@ -271,6 +271,7 @@
         if (cfg.file) {
           const qs = new URLSearchParams();
           qs.set('theme', currentTheme);
+          qs.set('embed', '1');
           if (currentScreen) qs.set('screen', currentScreen);
           const target = `${cfg.file}?${qs.toString()}`;
           frame.src = target;

@@ -18,8 +18,7 @@
     body { background: var(--bg); color: var(--text-primary); font-family: ui-sans-serif, system-ui, sans-serif; }
     .wf-box { border: 1.5px dashed var(--border); background: var(--surface); border-radius: 8px; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    [data-screen], [data-state] { display: none; }
-    [data-screen].is-active, [data-state].is-active { display: block; }
+    [data-screen]:not(.is-active), [data-state]:not(.is-active) { display: none !important; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
   </style>
 </head>

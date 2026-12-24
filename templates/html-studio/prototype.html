@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="./tokens.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    [data-screen], [data-state] { display: none; }
-    [data-screen].is-active, [data-state].is-active { display: block; }
+    [data-screen]:not(.is-active), [data-state]:not(.is-active) { display: none !important; }
     #viewport-shell.is-mobile {
       max-width: 375px;
       margin: 16px auto;
@@ -151,6 +150,10 @@
       if (params.get('screen')) activeScreen = params.get('screen');
       if (params.get('state')) activeState = params.get('state');
       if (params.get('theme')) document.documentElement.setAttribute('data-theme', params.get('theme'));
+      if (params.get('embed') === '1') {
+        document.getElementById('wb-viewport')?.classList.add('hidden');
+        document.getElementById('wb-theme')?.classList.add('hidden');
+      }
       if (params.get('audit') === '1' && bar) bar.style.display = 'none';
       render();
     })();

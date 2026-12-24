@@ -275,6 +275,9 @@
       });
       const params = new URLSearchParams(window.location.search);
       if (params.get('theme')) document.documentElement.setAttribute('data-theme', params.get('theme'));
+      if (params.get('embed') === '1') {
+        document.getElementById('ds-theme')?.classList.add('hidden');
+      }
     })();
   </script>
 </body>
