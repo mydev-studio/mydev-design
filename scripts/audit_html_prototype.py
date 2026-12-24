@@ -270,7 +270,7 @@ REQUIRED_STUDIO_FILES = (
     "wireframe.html",
     "prototype.html",
 )
-REQUIRED_DS_SECTIONS = ("colors", "typography", "components", "icons")
+REQUIRED_DS_SECTIONS = ("colors", "typography", "layout-motion", "components", "icons", "guidelines")
 
 
 def audit_html_studio(
@@ -392,7 +392,7 @@ def format_markdown(result: dict[str, Any]) -> str:
             f"STATUS: {result['status']} (HTML Studio: {result['studio_dir']})",
             (
                 f"METRICS: studio_files={m.get('studio_files_present', 0)}/{m.get('studio_files_required', 5)}"
-                + f" | ds_sections={len(m.get('ds_sections_found', []))}/4"
+                + f" | ds_sections={len(m.get('ds_sections_found', []))}/{len(REQUIRED_DS_SECTIONS)}"
                 + f" | ds_svgs={m.get('ds_svg_icons_count', 0)}"
                 + f" | screens={m.get('screens_found', 0)}"
                 + (f"/{m['screens_expected']}" if m.get("screens_expected") else "")

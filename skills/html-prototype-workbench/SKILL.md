@@ -56,11 +56,11 @@ docs/02-design/<slug>/canvas/
 ### Step 2: Single Source of Truth Tokens (`canvas/tokens.css`) & Reusable Design System (`canvas/design-system.html`)
 1. Write **`canvas/tokens.css`** (from `templates/html-studio/tokens.css`):
    - Define `:root` (Light) and `[data-theme="dark"]` (Dark) semantic tokens (`--bg`, `--surface`, `--border`, `--text-primary`, `--text-muted`, `--accent`, `--accent-fg`, `--success`, `--warning`, `--danger`), typography variables, and concentric radius (`--radius-outer`, `--radius-inner`).
-2. Write **`canvas/design-system.html`** (from `templates/html-studio/design-system.html`), linking `./tokens.css`:
-   - **Colors (`data-ds-section="colors"`):** Swatches for Light/Dark with click-to-copy CSS variable (`data-copy-text`).
-   - **Typography & Concentric Radius (`data-ds-section="typography"`):** Display/H1/H2/Body/Caption/`tabular-nums` specimen + `R_outer = R_inner + Padding` visual proof.
-   - **Reusable Component Kit (`data-ds-section="components"`):** Buttons (`Primary/Secondary/Ghost/Danger/Disabled`), Form Inputs (`Default/Error` citing `BR-xx`), Domain Status Badges (aligned to `DOMAIN.md` State Machine), and 5-State Feedback Patterns (`Empty/Skeleton/Error`) — each with **Copy HTML (`data-copy-target`)** buttons for Stage 3!
-   - **24px Vector Icon Gallery (`data-ds-section="icons"`):** Inline `<svg>` icons only (zero UI emojis) with **Copy SVG (`data-copy-svg`)** buttons!
+2. Write **`canvas/design-system.html`** (from `templates/html-studio/design-system.html`), linking `./tokens.css`, structured into **4 clear pillars**:
+   - **Foundations (`data-ds-section="colors"`, `"typography"`, `"layout-motion"`):** Light/Dark Color Swatches (Surfaces, Borders, Focus `--ring`, Brand & Semantic `Accent/Info/Success/Warning/Danger` with WCAG AA badges + Copy CSS var), Typography Scale (`Display/H1/H2/Body/Caption/tabular-nums`), `4/8px` Spacing & Breakpoints (`375px/768px/1280px`), Concentric Radius (`R_outer = R_inner + Padding`), and Motion Tokens (`120ms/180ms/135ms exit`).
+   - **Core Reusable Components (`data-ds-section="components"` & `"icons"`):** Buttons (`Primary/Secondary/Ghost/Danger`, `SM/MD 44px/LG`, `Loading`, `Disabled`, `Icon-only aria-label`), Form Controls (`Input Default/Error`, `Select`, `Checkbox`, live `Toggle Switch`), Data Display (`Domain Status Badges` aligned to `DOMAIN.md`, `Tabs/Breadcrumb`, responsive `Data Table` with `tabular-nums`), Feedback & Live Overlays (`Alerts`, live `Toast`, native `<dialog>` Confirm Modal, `Empty State`, `Skeleton Loader`), and **24px Vector Icon Gallery** (0 emojis, **Copy SVG** & **Copy HTML** buttons).
+   - **Conditional Components (Anti-Bloat Rule):** Include File Upload/Dropzone, Date Picker, Charts/Progress Bars, Avatar/User Menu, Command Palette, or Mobile Bottom Nav **ONLY** if explicitly required by Stage 1 `PRD.md` / `USER_FLOWS.md`.
+   - **Stage 3 Guardrails (`data-ds-section="guidelines"`):** Visual **Do vs Don't** microcopy/ergonomics card + A11y Quick Spec (`--ring`, `>= 44x44px`, `>= 4.5:1`, `min-h-[100dvh]`).
 
 ### Step 3: High-Fidelity Prototype (`canvas/prototype.html`) & Finalize Studio Hub (`canvas/index.html`)
 1. Write **`canvas/prototype.html`** (from `templates/html-studio/prototype.html`), strictly linking `./tokens.css` and reusing exact component patterns from `design-system.html`:
